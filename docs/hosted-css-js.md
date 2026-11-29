@@ -1,42 +1,44 @@
 # 托管 CSS / JS
 
-想给应用的消息详情页加上自己的样式或交互脚本，可以把 CSS / JS 托管在 WxPusher。资源挂在应用下，审核通过后**自动插入这个应用所有消息的详情页**，不用在消息里写引用代码，也不用自己找地方放文件。
+想给应用的消息详情页加上自己的样式或交互脚本，可以把 CSS / JS 托管在 WxPusher。资源挂在应用下，审核通过后**自动插入该应用消息详情页的正文 iframe**，发送消息时无需附带资源引用。
 
-> 出于安全考虑，消息正文里直接写的 `<script>` 会在发送时被删掉，只有托管并审核通过的 JS 才能在消息详情页里执行。
+> 发送时会清理正文中的 `<script>` 标签。
 
 ## 怎么用
 
 1. 打开电脑端管理后台，在顶部选好应用，进入 **[【应用管理 → 代码托管】](https://wxpusher.zjiecode.com/admin/main/app/hosted)**，点「新建托管资源」，填写名称，选择 CSS 或 JS（不会默认选中，请按实际选择），粘贴代码或选择本地文件，点「提交」。
-2. **提交前请先在本地完成代码测试**：审核通过后会立即对应用所有消息生效，包括已经发出的消息。确认后页面会等待审核结果，通常几秒到几十秒。超过 60 秒会提示「审核中，请稍后查看审核结果」，可以稍后在列表里查看；如果提示需要人工复审，请[联系客服](https://wxpusher.zjiecode.com/contact.html)处理。
-3. 审核通过后，资源变为「已上线」，之后打开这个应用的任意一条消息（包括已经发出的消息），详情页都会自动加载它。
+2. **提交前请先在本地完成代码测试**：审核通过后，已发出的消息重新打开时也会加载资源。确认后页面会等待审核结果，通常几秒到几十秒。超过 60 秒会提示「审核中，请稍后查看审核结果」，可以稍后在列表里查看；如果提示需要人工复审，请[联系客服](https://wxpusher.zjiecode.com/contact.html)处理。
+3. 审核通过后，资源变为「已上线」。打开该应用的消息（包括已经发出的消息）时，资源会自动加载到正文 iframe。
 
 手机 App 里只能查看说明，管理功能只在电脑端提供。
 
 ## 插入到哪里
 
-- **范围**：资源所属应用发出的所有消息（文本、HTML、Markdown）的详情页。只插入「已上线」的资源；冻结、下线、删除后立即不再插入。
-- **CSS**：以 `<link rel="stylesheet">` 放在页面 `<head>` 末尾，在站点默认样式之后，可以覆盖默认样式。
-- **JS**：以 `<script async>` 放在页面末尾，**异步加载、不阻塞页面显示**。
-- 同一个应用有多个资源时，按创建顺序插入；多个 JS 是各自异步加载的，**执行顺序不固定**，不要让它们互相依赖。
+- **范围**。启用正文沙箱的详情页会把所属应用的已上线资源插入正文 iframe。文本、HTML、Markdown 消息都适用。冻结、下线、删除后，重新打开页面时停止加载该资源。
+- **CSS**。放在 iframe 的 `<head>` 中，下载完成后应用。样式作用于 iframe 内的元素，标题、来源、时间和页脚位于外层详情页。覆盖正文的默认样式时遵循正常的 CSS 优先级。
+- **JS**。放在 iframe 的 `<body>` 末尾，异步加载。同一个应用的多个 JS 各自下载，执行顺序不固定。
 
-插入后的页面大致是这样（`v` 参数是资源最近一次上线的时间，代码更新后会自动变化）：
+下面是正文 iframe 的内部结构示意。`v` 是资源最近一次上线的时间，代码更新后会自动变化。
 
 ```html
+<!DOCTYPE html>
+<html>
 <head>
-  ...站点样式...
-  <link rel="stylesheet" href="https://static.zjiecode.com/wxpusher/hosted/ha_xxxxxxxxxxxxxxxx.css?v=1762401234567">
+  <!-- WxPusher 正文脚本和默认样式略 -->
+  <link rel="stylesheet"
+        href="https://static.zjiecode.com/wxpusher/hosted/ha_xxxxxxxxxxxxxxxx.css?v=1762401234567"
+        media="print" data-wxp-hosted-css>
 </head>
 <body>
-  <main class="article-content">消息正文</main>
-  ...
+  <div id="wxp-root" class="article-content">消息正文</div>
+  <script src="https://static.zjiecode.com/wxpusher/hosted/ha_yyyyyyyyyyyyyyyy.js?v=1762401234567" async></script>
 </body>
 </html>
-<script src="https://static.zjiecode.com/wxpusher/hosted/ha_yyyyyyyyyyyyyyyy.js?v=1762401234567" async></script>
 ```
 
 ## 例子
 
-**CSS**：消息正文渲染在 `.article-content` 里，选择器建议加上它，避免影响页面其他部分。
+**CSS** 可以用 iframe 内的 `.article-content` 或消息正文自定义的类名来匹配元素。
 
 ```css
 .article-content .order-card {
@@ -56,7 +58,7 @@
 <div class="order-card">订单 #1024 <span class="price">¥ 99.00</span></div>
 ```
 
-**JS**：因为是异步加载，执行时页面可能已经加载完，也可能还没有，操作页面元素前先判断 `document.readyState`。不要使用 `document.write`。
+**JS** 的 `document` 指向正文 iframe。操作正文元素前先判断 `document.readyState`，避免在元素尚未解析时执行。
 
 ```js
 (function () {
@@ -77,7 +79,7 @@
 
 ## 审核规则
 
-因为托管的 JS 会在消息详情页里直接执行，审核从严。以下代码提交后会直接判为不通过：
+托管 JS 在正文 iframe 内执行，审核从严。以下代码提交后会直接判为不通过：
 
 | 类型 | 不允许 |
 |---|---|
@@ -123,6 +125,6 @@
 
 **为什么被判为混淆？** 规则会把大量 `_0x` 开头的变量、很长的十六进制或 Base64 串、连续的 `\x` / `\u` 转义当作混淆。请提交打包前的源码，长数据放到消息正文里或拆开写。
 
-**审核通过了，详情页里没生效？** 确认资源挂在发这条消息的应用下，并且状态是「已上线」。CSS 选择器要能匹配到正文里的元素；JS 是异步执行的，按上面的例子处理 `document.readyState`。
+**审核通过了，详情页里没生效？** 确认资源挂在发这条消息的应用下，并且状态是「已上线」。CSS 选择器需要匹配 iframe 里的元素。JS 可以按上面的例子处理 `document.readyState`。
 
 **已经发出的消息，为什么不再加载这个资源了？** 资源被删除、冻结或下线后，文件会从 CDN 删除，消息详情页也立即不再插入它。
