@@ -282,7 +282,7 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
     "uids":[
         "UID_xxxx"
     ],
-    //原文链接，可选，最长1000字符；支持自定义URL Scheme打开第三方App，点击通知直接打开需用户在App内设置
+    //原文链接，可选，最长1000字符；支持自定义URL Scheme打开第三方App，点击通知直接打开需用户在App内设置；javascript:、vbscript:、data: 开头的链接会被忽略，消息照常发送
     "url":"https://wxpusher.zjiecode.com", 
     //是否验证订阅时间，true表示只推送给付费订阅用户，false表示推送的时候，不验证付费，不验证用户订阅到期时间，用户订阅过期了，也能收到。
     //verifyPay字段即将被废弃，请使用verifyPayType字段，传verifyPayType会忽略verifyPay
@@ -568,7 +568,7 @@ https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5
     "spt":"SPT_xx1",
     //发送SPT，如果发送给多个用户，只传simplePushTokenList即可，请注意，【这是一个数组】！！，最多不能超过10个
     "sptList":["SPT_xx1","SPT_xx2"],
-    //原文链接，可选，最长1000字符；支持自定义URL Scheme打开第三方App，点击通知直接打开需用户在App内设置
+    //原文链接，可选，最长1000字符；支持自定义URL Scheme打开第三方App，点击通知直接打开需用户在App内设置；javascript:、vbscript:、data: 开头的链接会被忽略，消息照常发送
     "url":"https://wxpusher.zjiecode.com",
 }
 
@@ -765,6 +765,20 @@ sign = hmac.new(settingSignKey.encode(), canonical.encode(), hashlib.sha256).hex
 订阅用户可以按关键字过滤收到的消息：选「仅接收」或「拒绝接收」包含关键字的消息，匹配消息摘要和正文，不区分大小写。开发者可以在管理后台 **[【应用管理 → 应用信息】](https://wxpusher.zjiecode.com/admin/main/app/appInfo)** 给应用和主题预置一组关键字，用户设置过滤时直接勾选，不用自己手写。
 
 详细介绍：[消息过滤与开发者预置关键字](message-filter-keywords.md)。
+
+# 预览新版消息详情页 :id=message-detail-preview
+
+在迁移预览期间，复制发送接口响应里的消息详情链接，或从后台「查看详情」打开链接。在地址末尾追加 `?iframe=true` 后重新打开。如果链接已有查询参数，追加 `&iframe=true`。
+
+例如 `/api/message/v2/{qid}?iframe=true`。参数只影响这次打开。迁移预览期间，原链接继续按原有方式展示并加载已上线的托管 CSS 和 JS，已发送的通知无需修改。可以在预览里核对正文排版、图片、链接和交互，并检查托管 CSS 和 JS 是否仍按预期工作。
+
+迁移时间和适配建议见[消息详情页升级提醒](message-detail-upgrade.html ':ignore')。
+
+# 托管 CSS/JS :id=hosted-css-js
+
+在管理后台 **[【应用管理 → 代码托管】](https://wxpusher.zjiecode.com/admin/main/app/hosted)** 为应用提交 CSS / JS。审核通过后，资源会自动加载到该应用消息详情页的正文 iframe。
+
+详细介绍：[托管 CSS / JS 的使用、审核规则与限制](hosted-css-js.md)。
 
 # 消息产品收费
 

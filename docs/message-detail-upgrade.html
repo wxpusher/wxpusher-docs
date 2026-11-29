@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>消息详情页即将升级，请确认你的消息展示 | WxPusher</title>
+  <meta name="description" content="WxPusher 消息详情页预计于 2026 年 12 月 4 日切换到新版。开发者可提前添加 iframe=true，检查正文排版、托管 CSS 和 JS，以及原文链接的打开方式。">
+  <link rel="stylesheet" href="seo-page.css">
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="./">WxPusher 开发者文档</a>
+    </nav>
+  </header>
+  <main class="page">
+    <article>
+      <h1>消息详情页即将升级，请确认你的消息展示</h1>
+      <p class="lede">新版消息详情页预计于 <strong><time datetime="2026-12-04">2026 年 12 月 4 日</time></strong>正式生效。此次升级可能影响你发送的消息的排版、交互和跳转，请在生效前用自己应用的典型消息预览一次。</p>
+      <p>此前，用户发送的消息正文和详情页外层共用一个页面，会有一些安全风险。现在，我们把消息正文放在隔离的 iframe（独立显示区域）里，将正文和外层页面隔开，降低这些安全风险。</p>
+
+      <h2>如何提前预览</h2>
+      <ol class="steps">
+        <li>复制发送接口返回的消息详情链接，或从电脑端管理后台「查看详情」打开一条有代表性的消息。</li>
+        <li>在浏览器地址栏里给链接加上 <code>?iframe=true</code>。如果链接已有查询参数，就追加 <code>&amp;iframe=true</code>。</li>
+        <li>对比原链接和预览链接，检查正文文字、图片、链接、排版和交互是否符合预期。</li>
+      </ol>
+      <p>例如，详情链接可以写成 <code>https://wxpusher.zjiecode.com/api/message/v2/{qid}?iframe=true</code>，其中 <code>{qid}</code> 使用原链接里的值。</p>
+      <p class="callout">只要你预览在<code>iframe=true</code> 的场景下，你的消息展示没问题即可</p>
+
+      <h2>哪些消息需要适配</h2>
+      <ul class="steps">
+        <li><strong>用了自定义排版或托管 CSS。</strong> 请检查正文的宽度、图片和表格。只给正文里的元素设置样式，例如使用消息正文里自定义的类名。标题、来源、时间和页脚在独立显示区域之外，正文里的样式无法再修改这些元素。</li>
+        <li><strong>用了托管 JS。</strong> 请确认按钮、展开等交互仍正常。脚本里的 <code>document</code> 指向正文区域，请让脚本只操作正文中的元素。<a href="./#/?id=hosted-css-js">查看托管 CSS 和 JS 的使用说明</a>。</li>
+        <li><strong>用了 <code>meta refresh</code> 自动跳转。</strong> 新版详情页会忽略这种跳转。请在发送消息时用 <code>url</code> 字段传入目标地址。接收者可在 App 的「我的 → 通用 → 通知点击设置」里选择「原文链接」，点击通知后就会直接打开目标页面，省去加载消息详情页的步骤。也可以在正文里提供一个供用户主动点击的链接。<a href="./#/url-scheme">查看原文链接设置说明</a>。</li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>
