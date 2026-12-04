@@ -766,14 +766,6 @@ sign = hmac.new(settingSignKey.encode(), canonical.encode(), hashlib.sha256).hex
 
 详细介绍：[消息过滤与开发者预置关键字](message-filter-keywords.md)。
 
-# 预览新版消息详情页 :id=message-detail-preview
-
-在迁移预览期间，复制发送接口响应里的消息详情链接，或从后台「查看详情」打开链接。在地址末尾追加 `?iframe=true` 后重新打开。如果链接已有查询参数，追加 `&iframe=true`。
-
-例如 `/api/message/v2/{qid}?iframe=true`。参数只影响这次打开。迁移预览期间，原链接继续按原有方式展示并加载已上线的托管 CSS 和 JS，已发送的通知无需修改。可以在预览里核对正文排版、图片、链接和交互，并检查托管 CSS 和 JS 是否仍按预期工作。
-
-迁移时间和适配建议见[消息详情页升级提醒](message-detail-upgrade.html ':ignore')。
-
 # 托管 CSS/JS :id=hosted-css-js
 
 在管理后台 **[【应用管理 → 代码托管】](https://wxpusher.zjiecode.com/admin/main/app/hosted)** 为应用提交 CSS / JS。审核通过后，资源会自动加载到该应用消息详情页的正文 iframe。

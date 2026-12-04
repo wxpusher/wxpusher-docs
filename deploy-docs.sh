@@ -27,17 +27,24 @@ if [ ! -d ${deployPath} ]; then
 fi
 "
 echo "上传文件:${targetFile}"
-scp -P ${port} ${targetFile} admin@${server}:${deployPath}${targetFile}
+if ! scp -P ${port} ${targetFile} admin@${server}:${deployPath}${targetFile}; then
+    rm -f -- "${targetFile}"
+    echo "上传失败" >&2
+    exit 1
+fi
 echo "上传完成"
 
 echo "解压"
 ssh -p ${port} admin@${server} "
-tar -zxf ${deployPath}${targetFile} -C ${deployPath}
+tar -zxf ${deployPath}${targetFile} -C ${deployPath} &&
+rm -f -- '${deployPath}message-detail-upgrade.html' &&
 rm ${deployPath}${targetFile}
 "
+deployStatus=$?
 rm ${targetFile}
-if [[ $? == 0 ]]; then
+if [[ ${deployStatus} == 0 ]]; then
     echo "\033[32m 部署完成"
 else
     echo "\033[31m 部署失败"
+    exit "${deployStatus}"
 fi

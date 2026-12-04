@@ -70,7 +70,7 @@ npx docsify-cli serve docs
 
 ## 注意事项
 
-- 文档内容全部在 `docs/README.md` 中（单页文档），由 Docsify 客户端渲染
+- `docs/README.md` 是 Docsify 的主文档。专题说明放在 `docs/` 下的独立 Markdown 或 HTML 页面中。
 - `docs/index.html` 包含完整的 SEO meta（Open Graph / Twitter Card）
-- 部署脚本将 `docs/` 目录打成 tar 包后 scp 到服务器解压
-- 修改文档内容只需编辑 `docs/README.md`，图片放在 `docs/imgs/`
+- 部署脚本打包上传 `docs/`，解压成功后按文件名清理已下线的静态页面。
+- 删除独立页面时，检查主文档和专题页的入口。图片放在 `docs/imgs/`。
