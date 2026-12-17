@@ -11,13 +11,15 @@
 
 消息的 `url` 支持自定义 URL Scheme，Android、iOS、鸿蒙 App 可打开第三方 App，也可设置点击通知后直接打开，详见[使用说明](url-scheme.md)。
 
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=overview" target="_blank" rel="noopener noreferrer">认识 WxPusher · 1 分 39 秒</a> <a href="/tutorials/" target="_blank" rel="noopener noreferrer">全部视频教程</a>
+
 ## demo演示程序
  
 你可以访问演示程序，体验功能：[https://wxpusher.zjiecode.com/demo/](https://wxpusher.zjiecode.com/demo/)
 
 演示程序源代码：[https://github.com/wxpusher/wxpusher-sdk-java/](https://github.com/wxpusher/wxpusher-sdk-java/)
 
-管理后台：[https://wxpusher.zjiecode.com/admin/](https://wxpusher.zjiecode.com/admin/)
+管理后台：[https://wxpusher.zjiecode.com/admin/](https://wxpusher.zjiecode.com/admin/)　<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=mobile-console" target="_blank" rel="noopener noreferrer">手机上的开发者后台在哪里？</a>
 
 > 请一定不要调用demo程序，直接给用户发送消息！！！
 
@@ -42,6 +44,8 @@
 为了追求更好的用户体验，WxPusher 打造了**覆盖手机与电脑的全平台客户端**：手机端支持 **Android（各厂商）、iOS、鸿蒙**，电脑端支持 **macOS、Windows、Linux**，全平台都能实时接收消息，而且<font color="red">客户端全部开源、可自由审计</font>。
 
 ## 全平台下载 :id=app-download
+
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=platforms" target="_blank" rel="noopener noreferrer">手机和电脑支持哪些平台？</a>
 
 各端形态、推送方式与开源情况一览：
 
@@ -139,6 +143,9 @@ WxPusher 各端客户端均已开源，欢迎查看、审计源码，也欢迎�
 
 
 # 2种发送方式
+
+<a class="video-guide" href="/tutorials/?v=choose-mobile&amp;step=choose" target="_blank" rel="noopener noreferrer">按收件人和参数选择推送方式</a>
+
 为了方便不同的用户群体，不同的使用场景，更快捷方便的发送消息，我们目前支持了2种使用WxPusher的方式。
 
 > - **请注意，这2种发送方式，身份标志不一样，不可以相互迁移或者切换;**
@@ -202,11 +209,13 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
   
 [https://wxpusher.zjiecode.com/admin/](https://wxpusher.zjiecode.com/admin/) ，使用微信扫码登录，无需注册，新用户首次扫码自动注册。
 
+<a class="video-guide" href="/tutorials/?v=application-mobile&amp;step=create-app" target="_blank" rel="noopener noreferrer">创建表单怎么填？</a>
+
 创建一个应用，如下图：
 
 ![创建应用](imgs/create_app.png  ':size=250')
 
-回调地址：可以不填写，不填写用户关注的时候，就不会有回调，你不能拿到用户的UID，参考<a href="#/?id=callback">回调说明</a>。
+事件回调地址可以留空。未配置时，服务器不会收到订阅事件，用户订阅后仍可从后台用户列表核对 UID。详见<a href="#/?id=callback">回调说明</a>。
 
 设置URL：可以不填写，填写以后，用户在微信端打开「我的订阅」，可以直接跳转到这个地址，并且会携带uid作为参数，方便做定制化页面展示。
 
@@ -226,6 +235,8 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 ### 让用户订阅应用/主题 :id=subscribe-methods
 用户订阅（关注）你的应用/主题以后，你才能给他发送消息：按 UID 一对一发送，用户需要订阅你的应用；按主题群发，用户需要订阅这个主题。应用和主题都有 3 种订阅方式，按要发布的地方选：
 
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=methods" target="_blank" rel="noopener noreferrer">链接和二维码怎么选？</a>
+
 订阅方式|适合发布在|用户要做什么
 :--|:--|:--
 订阅链接|公众号菜单、微信聊天、手机网页、App 里的按钮|点一下链接，微信、手机浏览器、App、电脑都能走通
@@ -233,20 +244,27 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 订阅暗号|论坛、聊天群、小红书、口头传播|在 WxPusher App 里输入暗号，例如「订单发货提醒」
 
 - 在管理后台获取：应用在「应用管理 → 关注订阅」，主题在「主题管理」列表里点主题的「关注订阅」。
-- 用户订阅应用后，你会收到<a href="#/?id=subscribe-callback">用户关注回调</a>，拿到 UID；订阅主题没有回调，也不能带 extra。
+- 配置事件回调后，用户订阅应用时你的服务器会收到<a href="#/?id=subscribe-callback">用户关注回调</a>，拿到 UID；订阅主题没有回调，也不能带 extra。
 - 用户不需要先装 App，订阅后会被引导下载；以前发出去的订阅链接和二维码继续可用。
 - 订阅链接可以拼 `?extra=xxx`，用户订阅后通过<a href="#/?id=subscribe-callback">用户关注回调</a>带回，用于账号绑定、渠道统计等。**链接上的 extra 用户能改，用于账号绑定等场景时请加签验证**，或者改用<a href="#/?id=create-qrcode">创建参数二维码</a>返回的 `link`。
+
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=enter-code" target="_blank" rel="noopener noreferrer">收到暗号后怎么订阅？</a>
 
 每种方式的适用场景和用户流程、extra 的用法与加签验证代码、回调来源和老链接兼容，详见：[WxPusher 订阅方式说明](subscribe-methods.md)。
 
 ### 获取UID
-目前有3种方式获取UID：
-1. 关注公众号：wxpusher，然后点击「我的」-「我的UID」查询到UID；
-1. 通过<a href="#/?id=create-qrcode">创建参数二维码</a>接口创建一个定制的二维码，用户扫描此二维码后，会通过<a href="#/?id=subscribe-callback">用户关注回调</a>把UID推送给你；
-1. 通过<a href="#/?id=create-qrcode">创建参数二维码</a>接口创建一个定制的二维码，然后用<a href="#/?id=query-uid">查询扫码用户UID</a>接口，查询扫描此二维码的用户UID；
+按 UID 单发前，先确认收件人订阅的是当前应用。仅订阅主题的用户需要通过主题接收群发。
+
+- **收件人** 在 WxPusher 客户端「我的」查看自己的 UID。
+- **开发者** 在电脑或手机开发者后台切换到对应应用，打开「用户列表」核对订阅者的 UID。
+- **业务账号绑定** 可以<a href="#/?id=create-qrcode">创建参数二维码</a>，通过应用订阅回调或<a href="#/?id=query-uid">查询扫码结果</a>取得 UID。请在服务端验证绑定关系。
+
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=receiver-uid" target="_blank" rel="noopener noreferrer">在哪里看自己的 UID？</a> <a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=admin-uid" target="_blank" rel="noopener noreferrer">电脑后台怎样核对订阅用户？</a>
 
 ### 发送消息
 拿到UID以后，配合应用的appToken，然后调用发送接口发送消息。
+
+<a class="video-guide" href="/tutorials/?v=send&amp;step=send-user" target="_blank" rel="noopener noreferrer">先在后台试发一条</a>
 
 ## HTTP接口说明
 
@@ -306,6 +324,8 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
   ```
 
 
+<a class="video-guide" href="/tutorials/?v=python&amp;step=push-script" target="_blank" rel="noopener noreferrer">下载并填写 push.py</a> 示例使用正式接口，运行前请核对环境与收件人。
+
 返回数据说明：
 ```json
 {
@@ -324,6 +344,8 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 }
 
 ```
+<a class="video-guide" href="/tutorials/?v=python&amp;step=results" target="_blank" rel="noopener noreferrer">如何判断每个目标是否受理？</a>
+
 - GET接口
   GET接口是对POST接口的阉割，主要是为了某些情况下调用方便，只支持对文字（contentType=1）的发送，举例：
   ```
@@ -369,6 +391,9 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 
 
 ### 创建参数二维码 :id=create-qrcode
+
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=bind-qr" target="_blank" rel="noopener noreferrer">如何将 UID 与会员关联？</a>
+
 有一种场景，就是需要知道当前是谁扫描的二维码，比如：论坛帖子有新消息需要推送给用户，这个如果用户扫码关注，你需要知道是谁扫的二维码，把论坛用户ID和Wxpusher用户的UID绑定，当论坛用户ID有新消息时，推送给Wxpusher用户。这种场景就需要带参数的二维码。
 
 请求方式：POST
@@ -393,6 +418,9 @@ ContentType：application/json
 返回值 `data` 中的 `link` 是带这个 extra 的<a href="#/?id=subscribe-methods">订阅链接</a>（extra 存在服务端，用户改不了），有效期和二维码相同，可以直接发给用户，或者自己生成二维码。
 
 ### 查询扫码用户UID :id=query-uid
+
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=scan-result" target="_blank" rel="noopener noreferrer">用 data.code 查询扫码结果</a>
+
 用户扫描参数二维码后，设置了回调地址，我们会通过回调地址把用户的UID推送给你的服务，具体见<a href="#/?id=callback">回调说明</a>，推荐使用这种回调的方式。
 
 但是部分用户场景简单，或者没有后端服务，比如客户端软件，使用很不方便，因此我们增加了这个查询接口，通过上面的<a href="#/?id=create-qrcode">创建参数二维码</a>接口创建一个二维码，你会拿到一个二维码的code，用此code配合这个接口，可以查询到最后一次扫描参数二维码用户的UID。
@@ -523,6 +551,9 @@ https://wxpusher.zjiecode.com/api/fun/scan-qrcode-uid?code=xxxxx
 
 ## 获取SPT
 
+<a class="video-guide" href="/tutorials/?v=simple&amp;step=get-spt" target="_blank" rel="noopener noreferrer">在哪里获取 SPT？</a>
+
+
 直接扫描下面二维码即可获取你的推送SPT
 
 ![获取SPT](https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg  ':size=200')
@@ -536,6 +567,8 @@ https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5
 > **请勿泄漏SPT，SPT泄漏后，任意用户都可以给你发送消息！！！**
 
 ## 发送消息
+
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=one-line-send" target="_blank" rel="noopener noreferrer">用一行 curl 命令发送提醒</a>
 
 - GET请求极简发送
 
@@ -586,9 +619,10 @@ https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5
 
 
 ## 用户关注回调 :id=subscribe-callback
-给用户发送消息，需要知道用户的UID，有2种途径知道用户的UID：
-- 用户关注公众号以后，在菜单里面，找到「获取UID」就可以看到自己的UID了。
-- 如果你在创建应用的时候，写了回调地址，当用户扫描你的应用二维码关注你创建的应用时，WxPusher会对你设置的地址发起HTTP调用，把用户的UID推送给你。
+配置事件回调后，用户订阅应用时，WxPusher 会向你的服务器发送含 UID 的事件。未配置时仍可从后台用户列表核对 UID。订阅主题不会触发应用关注回调。
+
+<a class="video-guide" href="/tutorials/?v=subscribe-mobile&amp;step=callback" target="_blank" rel="noopener noreferrer">订阅后服务器会收到什么？</a>
+
 回调的使用POST方法，数据格式如下：
 ```json
 {
