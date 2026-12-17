@@ -1,0 +1,26 @@
+a.video-guide {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #842e9b;
+    text-decoration: none;
+    vertical-align: middle;
+}
+a.video-guide::before {
+    content: "▶";
+    display: inline-grid;
+    place-content: center;
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    border-radius: 50%;
+    background: linear-gradient(115deg,#fbe4f9,#e9ecff);
+}
+a.video-guide:hover, a.video-guide:focus-visible { text-decoration: underline; }
+
+a.video-guide { margin-right: 12px; }
+.markdown-section a.video-guide { color: #842e9b; text-decoration: none; }
+.markdown-section a.video-guide:hover { text-decoration: underline; }
