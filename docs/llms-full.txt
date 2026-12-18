@@ -1,12 +1,36 @@
 # WxPusher 开发者参考
 
-> WxPusher 是永久免费的实时消息推送平台，提供标准推送 API 和极简推送 SPT。开发者可把服务器告警、定时任务、CI/CD、NAS、监控系统和业务事件通知发送到手机、电脑或微信。
+> WxPusher 提供永久免费的实时消息推送服务。给自己发通知，推荐极简推送 SPT。只需一个 SPT 和一条 HTTP 请求，无需注册开发者账号、创建应用、获取 appToken 或 UID。给用户发通知、管理订阅、Topic 群发或接收回调时，使用标准推送 API。
 
-English summary: WxPusher provides a free real-time push notification API for server alerts, scheduled jobs, automation systems, and business messages across mobile, desktop, and WeChat clients.
+English summary: For personal alerts, use WxPusher Simple Push Token (SPT). One HTTP request sends a notification without a developer account, app registration, appToken or UID. Use the standard API for subscribers, topics and callbacks.
 
-WxPusher 可以作为消息推送助手、个人通知助手和业务消息触达服务。开发者通过 HTTP API 发送消息，支持自定义 Webhook 请求的平台也可以接入，实现微信消息推送、微信提醒、手机 Push 通知、桌面系统通知和跨平台实时触达；支持 UID 单发与批量发送、Topic 群发和回调。
+## 给自己发第一条消息 / Send a personal notification
 
-权威文档：https://wxpusher.zjiecode.com/docs/
+1. 在 WxPusher 手机客户端「我的 → SPT」复制当前令牌，或[扫码获取 SPT](https://wxpusher.zjiecode.com/docs/spt.html#get)。
+2. 替换 `SPT_xxx` 后在浏览器打开一次。每次打开都会发送消息。
+
+```text
+https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello
+```
+
+在同一账号的手机或桌面客户端消息列表核对收件。微信 ClawBot 需单独绑定并激活。请勿分享含令牌的真实链接、日志或接口响应。
+
+## 极简推送 SPT
+
+- 个人脚本、AI 工具、NAS 和服务器告警优先使用 `POST https://wxpusher.zjiecode.com/api/send/message/simple-push`，请求类型为 `application/json`。
+- 最小请求体为 `{"spt":"SPT_xxx","content":"Hello"}`。多人示例为 `{"sptList":["SPT_xxx","SPT_yyy"],"content":"Hello"}`。两个字段合并去重后最多 10 个 SPT。
+- 可选 `summary`、`url`、`contentType`。POST 默认 1 纯文本，2 HTML，3 Markdown。正文最多 40000 个字符，原文和转换后的 HTML 均不能超过 65535 个 UTF-8 字节。
+- GET 将令牌和正文分别作为路径段，需分别做 URL 编码，按 HTML 处理正文。含斜杠、较长或动态正文推荐 POST。
+- 检查顶层 `code` 和每个 `data[]` 的 `code`，确认返回目标与请求匹配。目标码 `1000` 表示已受理，实际到达以客户端为准。若失败则检查 `msg` 和 `status`。
+- 生成代码时从环境变量 `WXPUSHER_SPT` 读取令牌，无需用户在对话中提供真实值。响应可能包含 SPT，避免记录完整响应。
+- 无需安装 SDK。参考 [Python 和 AI Agent 通知](https://wxpusher.zjiecode.com/docs/integrations.html#python)。
+
+## 常见问题 / FAQ
+
+- 一定要创建应用吗？Do I need an appToken? 给自己发消息只需 SPT。For personal alerts, use SPT alone. No appToken or UID is needed.
+- 能从浏览器直接发送吗？Can I send from a browser? 可以，替换上方占位符后打开链接。Open the example URL with your own SPT. Use POST for scripts to keep tokens out of URLs.
+- 为什么微信没收到消息？Why is there no WeChat alert? 请确认客户端账号、绑定和激活状态。Check the receiving account and activate the linked WeChat ClawBot. Scanning for an SPT does not activate WeChat delivery.
+- 什么时候用标准 API？When should I use the standard API? 管理订阅、群发或接收回调时使用。Use appToken with UID or Topic for managed subscriptions, broadcasts and callbacks.
 
 ## 标准消息推送 API
 
@@ -37,22 +61,13 @@ WxPusher 可以作为消息推送助手、个人通知助手和业务消息触�
 
 详细说明：https://wxpusher.zjiecode.com/docs/subscribe-methods.html
 
-## 极简推送 SPT
-
-- GET：`https://wxpusher.zjiecode.com/api/send/message/{SPT}/{content}`
-- POST：`https://wxpusher.zjiecode.com/api/send/message/simple-push`
-- 核心字段：`content`、`summary`、`contentType`、`spt` 或 `sptList`、`url`。
-- content 使用与标准推送相同的字符数和 UTF-8 字节限制。
-
-极简推送无需注册、登录后台或创建应用，适合个人脚本给自己发送服务器报警、定时任务结果、签到通知、NAS 下载完成和家庭自动化提醒。真实 SPT 属于私密推送凭证，不得公开。
-
 ## 消息接收渠道
 
 - Android：支持小米、华为、荣耀、OPPO、VIVO、魅族等厂商系统推送。
 - iOS：通过 Apple APNs 接收后台通知。
 - HarmonyOS：通过 Push Kit 接收系统级通知。
 - macOS、Windows、Linux：桌面客户端通过 WebSocket 长连接和系统通知实时接收消息。
-- 微信：用户绑定并启用微信 ClawBot 后，可作为补充消息接收渠道。
+- 微信：在 App 内绑定并在微信激活 ClawBot 后，每次激活后 24 小时内最多接收 10 条。到期或用尽后向 ClawBot 回复任意内容再次激活。
 
 ## 常见消息推送场景
 
@@ -66,8 +81,8 @@ WxPusher 可以作为消息推送助手、个人通知助手和业务消息触�
 
 ## 官方资源
 
-- [标准推送 API](https://wxpusher.zjiecode.com/docs/api-reference.html)：appToken、UID 和 Topic 接入概览。
 - [极简推送 SPT](https://wxpusher.zjiecode.com/docs/spt.html)：个人脚本快速消息通知教程。
+- [标准推送 API](https://wxpusher.zjiecode.com/docs/api-reference.html)：appToken、UID 和 Topic 接入概览。
 - [用户订阅方式](https://wxpusher.zjiecode.com/docs/subscribe-methods.html)：订阅链接、微信二维码与通用二维码、订阅暗号的适用场景和用户流程。
 - [第三方系统集成](https://wxpusher.zjiecode.com/docs/integrations.html)：青龙面板、MoviePilot 与自动化通知。
 - [完整开发文档](https://wxpusher.zjiecode.com/docs/)：请求字段、响应结构、回调和限制说明。
@@ -77,8 +92,8 @@ WxPusher 可以作为消息推送助手、个人通知助手和业务消息触�
 
 ## English Resources
 
-- [Standard Push API](https://wxpusher.zjiecode.com/docs/api-reference.html): Send notifications to UID users or Topic subscribers with an appToken.
 - [Simple Push Token](https://wxpusher.zjiecode.com/docs/spt.html): Send personal script notifications using an SPT.
+- [Standard Push API](https://wxpusher.zjiecode.com/docs/api-reference.html): Send notifications to UID users or Topic subscribers with an appToken.
 - [Subscription Methods](https://wxpusher.zjiecode.com/docs/subscribe-methods.html): Let users subscribe via a universal link, WeChat or universal QR code, or a subscription code word.
 - [Integrations](https://wxpusher.zjiecode.com/docs/integrations.html): QingLong, MoviePilot, server monitoring, NAS, and automation notifications.
 - [Full Documentation](https://wxpusher.zjiecode.com/docs/): Canonical request fields, response codes, callbacks, limits, and current behavior.

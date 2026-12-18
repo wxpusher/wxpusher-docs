@@ -1,168 +1,97 @@
-# 介绍
+# 快速开始
 
-> 本文档由 WxPusher 官方维护，最后更新：2026-11-01。接口字段、限制和线上行为以本文档为准。
+WxPusher 提供永久免费的实时消息推送服务。**给自己发通知，推荐极简推送 SPT**，无需注册开发者账号、创建应用、获取 appToken 或 UID，也不用安装 SDK。
 
-## 什么是WxPusher
+1. 打开 [WxPusher 手机客户端](https://wxpusher.zjiecode.com/download/)的「我的 → SPT」，复制当前 SPT，或 [扫码获取 SPT](https://wxpusher.zjiecode.com/docs/spt.html#get)。
+2. 把下面的 `SPT_xxx` 整段换成自己的令牌，将链接粘贴到浏览器地址栏，打开一次即可发送 `Hello`。
 
-[**WxPusher消息推送平台**](https://wxpusher.zjiecode.com/) 是四川思明今创科技有限公司旗下的一套实时消息推送服务平台：早期以微信公众号为主要触达通道，**当前主推独立全平台客户端接收**（各安卓厂商推送、iOS APNs、鸿蒙 Push Kit、桌面端 WebSocket 长连接等），并支持 **微信 ClawBot（iLink）** 等补充渠道；你可通过 HTTP API 将消息投递到用户已绑定的端上。
-你可以使用 [**WxPusher**](https://wxpusher.zjiecode.com/) 来做服务器报警通知、抢课通知、抢票通知，信息更新提示等。
+```text
+https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello
+```
 
-**WxPusher 提供覆盖 Android（各厂商）、iOS、鸿蒙、macOS、Windows、Linux 的全平台客户端，手机和电脑都能实时收消息，且<font color="red">客户端全部开源、可自由审计</font>。** 为提升到达率与稳定性，建议用户安装 WxPusher 客户端并按需开启各推送渠道。<a href="#/?id=app-download">查看下载APP</a>
+手机上还可以直接点「使用示例 → 复制链接」试发。**每次打开或刷新都会发送消息，切勿分享含令牌的链接。**
 
-消息的 `url` 支持自定义 URL Scheme，Android、iOS、鸿蒙 App 可打开第三方 App，也可设置点击通知后直接打开，详见[使用说明](url-scheme.md)。
+在同一账号的客户端消息列表中查看消息。使用微信 ClawBot 接收时，还需在 App 内绑定并在微信中激活。[收不到消息怎么办？](https://wxpusher.zjiecode.com/docs/spt.html#check)
 
-<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=overview" target="_blank" rel="noopener noreferrer">认识 WxPusher · 1 分 39 秒</a> <a href="/tutorials/" target="_blank" rel="noopener noreferrer">全部视频教程</a>
-
-## demo演示程序
- 
-你可以访问演示程序，体验功能：[https://wxpusher.zjiecode.com/demo/](https://wxpusher.zjiecode.com/demo/)
-
-演示程序源代码：[https://github.com/wxpusher/wxpusher-sdk-java/](https://github.com/wxpusher/wxpusher-sdk-java/)
-
-管理后台：[https://wxpusher.zjiecode.com/admin/](https://wxpusher.zjiecode.com/admin/)　<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=mobile-console" target="_blank" rel="noopener noreferrer">手机上的开发者后台在哪里？</a>
-
-> 请一定不要调用demo程序，直接给用户发送消息！！！
-
-## APP效果预览
-
-<a href="#/?id=app-download">点击查看下载APP</a>
-
-用户登录|消息列表|消息详情|个人中心
-:--:|:--:|:---:|:---:
-![登录](imgs/login.jpg  ':size=250')|![消息列表](imgs/message-list.jpg  ':size=250')|![消息详情](imgs/message-detail.jpg  ':size=250')|![个人中心](imgs/profile.jpg  ':size=250')
-
-## 微信ClawBot效果预览
-微信内收到推送的预览 | 渠道激活方式
-:--:|:--:
-![微信 ClawBot 消息预览](imgs/ilink-preview.png  ':size=280') | ![微信 ClawBot 激活方式](imgs/ilink-active.png  ':size=280')
-
-
-
-
-# 消息接收通道
-
-为了追求更好的用户体验，WxPusher 打造了**覆盖手机与电脑的全平台客户端**：手机端支持 **Android（各厂商）、iOS、鸿蒙**，电脑端支持 **macOS、Windows、Linux**，全平台都能实时接收消息，而且<font color="red">客户端全部开源、可自由审计</font>。
-
-## 全平台下载 :id=app-download
-
-<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=platforms" target="_blank" rel="noopener noreferrer">手机和电脑支持哪些平台？</a>
-
-各端形态、推送方式与开源情况一览：
-
-| 平台 | 形态 | 推送方式 | 是否开源 |
-| :--- | :--- | :--- | :--- |
-| Android（小米/华为/荣耀/OPPO/VIVO/魅族等） | 手机 App | 各厂商系统推送，后台免保活 | ✅ 开源 |
-| iOS | 手机 App | APNs 苹果系统推送 | ✅ 开源 |
-| 鸿蒙 HarmonyOS Next | 手机 App | Push Kit 系统级推送，后台免保活 | ✅ 开源 |
-| macOS | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
-| Windows | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
-| Linux | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
-
-**统一下载入口（手机 + 电脑全平台）：[https://wxpusher.zjiecode.com/download/](https://wxpusher.zjiecode.com/download/)**
-
-- 扫码下面二维码下载
-
->![扫码下载客户端](imgs/app-download-qrcode.png  ':size=100')
-
-## iOS苹果客户端
-
-已经支持iPhone手机，支持APNs后台推送，用户体验更佳，支持iOS 14+，下载方式如下：
-- 打开AppStore（苹果应用商店），搜索：WxPusher，下载安装
-- [点击这里的链接](https://apps.apple.com/cn/app/wxpusher%E6%B6%88%E6%81%AF%E6%8E%A8%E9%80%81%E5%B9%B3%E5%8F%B0/id6444387603)，直接打开并下载应用
-
-![iOS客户端](imgs/ios-list.jpg  ':size=500')
-
-## Android客户端
-
-### 应用下载
-目前Android客户端已经适配国内主要厂商，支持厂商后台推送，无须保持后台运行也可以接收消息。
-- 下载链接
-[https://wxpusher.zjiecode.com/download/](https://wxpusher.zjiecode.com/download/)
-
-- 扫码下面二维码下载
-
->![Android客户端](imgs/app-download-qrcode.png  ':size=100')
-
-### 当前厂商适配情况
-
-各大应用市场搜索【WxPusher】或者 【WxPusher消息推送平台】 可以下载
-
-| 品牌\市场 | 后台推送支持情况 | 应用市场上架 |
-| :--- | :--- | :--- |
-| 小米 | ✅ 完全支持后台接收消息 | ✅是 |
-| 华为 | ✅ 完全支持后台接收消息 | ✅是 |
-| 苹果 | ✅ 完全支持后台接收消息 | ✅是 |
-| 荣耀 | ✅ 完全支持后台接收消息 | ✅是 |
-| OPPO | ✅ 完全支持后台接收消息 | ✅是 |
-| VIVO | ✅ 完全支持后台接收消息 | ✅是 |
-| 魅族 | ✅ 完全支持后台接收消息 | ✅是 |
-| 其他安卓手机 | ⚠️ 已实现后台保活接收消息 | - |
-| 应用宝 | - | ✅是 |
-
-## 鸿蒙客户端（HarmonyOS Next）
-
-面向 **HarmonyOS Next（纯鸿蒙）** 的原生客户端，使用 ArkTS + ArkUI 开发，与 Android / iOS 功能对齐。
-
-- **系统级推送**：直接对接鸿蒙 **Push Kit**，无需后台保活即可接收消息，体验更佳；
-- **下载方式**：在华为应用市场（AppGallery）搜索「WxPusher消息推送平台」，或前往[下载页](https://wxpusher.zjiecode.com/download/)；
-- **开源仓库**：<a href="https://github.com/wxpusher/wxpusher_app_harmoney" target="_blank">https://github.com/wxpusher/wxpusher_app_harmoney</a>
-
-## 桌面客户端（macOS / Windows / Linux）
-
-面向电脑用户的桌面客户端，基于 Electron + React 构建，**macOS、Windows、Linux 三大系统全覆盖**，开着电脑就能实时收消息，体验稳定完整。
-
-- **实时推送**：主进程维护 WebSocket 长连接接收消息，并以系统通知提醒；
-- **完整能力**：扫码登录、消息列表 / 搜索 / 已读 / 批量删除、消息详情、桌面托盘后台驻留、开机自启、自动更新；
-- **下载方式**：前往[下载页](https://wxpusher.zjiecode.com/download/)，提供 苹果电脑（Apple 芯片 / Intel）dmg、Windows exe、Linux deb / rpm 安装包；
-- **开源仓库**：<a href="https://github.com/wxpusher/wxpusher-desktop" target="_blank">https://github.com/wxpusher/wxpusher-desktop</a>
-
-## 微信 ClawBot（iLink）推送渠道
-
-除 App 内各厂商推送、APNs、WebSocket 长连接等通道外，WxPusher 还支持通过 **微信ClawBot**（微信龙虾渠道）向已绑定用户发送文本通知。
->目前仅支持发送消息，暂不支持上行消息。
-
-- **使用方式**：用户在 **WxPusher App** 内按引导完成微信 ClawBot（iLink）绑定（在我的-推送渠道-绑定微信ClawBot，可以参考<a target="__black" href="https://mp.weixin.qq.com/s/lYVNMLRtTNNjKKD7NLZxiA">微信 ClawBot（iLink）绑定说明</a>）。
-- **与 API 的关系**：开发者侧仍使用既有的发送接口；是否走 iLink 由用户是否在 App 中绑定并启用该渠道决定，**不改变 appToken / UID / SPT / 主题等标准推送模型**。
-- **渠道侧限制（重要）**：用户每在微信侧 **激活** 该渠道后，**24 小时内通过该通道最多接收 10 条推送**；用尽后需用户向 ClawBot **回复任意内容** 再次激活，方可继续通过该通道接收；渠道即将失效时，用户可能在 App 或微信侧收到激活提醒。
-- **说明**：上述条数与时效来自微信平台 iLink 能力与 WxPusher 投递策略，与下文「单次请求的 UID 数量、全站发送 QPS」等**接口级限制相互独立**。
-
-微信内收到推送的预览 | 渠道激活方式（示意）
-:--:|:--:
-![微信 ClawBot 消息预览](imgs/ilink-preview.png  ':size=280') | ![微信 ClawBot 激活方式](imgs/ilink-active.png  ':size=280')
-
-## 客户端开源
-
-WxPusher 各端客户端均已开源，欢迎查看、审计源码，也欢迎提交 PR 参与共建：
-
-- **Android / iOS 客户端**：<a href="https://github.com/wxpusher/wxpusher-app" target="_blank">https://github.com/wxpusher/wxpusher-app</a>
-- **鸿蒙客户端（HarmonyOS Next）**：<a href="https://github.com/wxpusher/wxpusher_app_harmoney" target="_blank">https://github.com/wxpusher/wxpusher_app_harmoney</a>
-- **桌面客户端（macOS / Windows / Linux）**：<a href="https://github.com/wxpusher/wxpusher-desktop" target="_blank">https://github.com/wxpusher/wxpusher-desktop</a>
-
-各端均采用「四川思明今创科技有限公司客户端开源协议」，可自由查看和审计全部源代码，具体条款以各仓库的 LICENSE 为准。
-
-
+**给网站或应用的用户发通知**，请看<a href="#/?id=standard">标准推送 API</a>，使用 appToken 配合 UID 或 Topic 管理订阅、群发和回调。
 
 # 2种发送方式
 
+| 需求 | 接入方式 | 发送时提供 |
+| --- | --- | --- |
+| 个人脚本、定时任务、服务器告警或给家人发提醒 | <a href="#/?id=spt">极简推送 SPT</a> | SPT 和消息内容，一次最多 10 个 SPT |
+| 订单提醒、按用户或主题订阅、群发和回调 | <a href="#/?id=standard">标准推送</a> | appToken 配合 UID 或 Topic，以及消息内容 |
+
+两种凭证不能互换。以后需要管理订阅时，另建应用并让用户订阅，已有 SPT 无法转换为 UID 或 appToken。
+
 <a class="video-guide" href="/tutorials/?v=choose-mobile&amp;step=choose" target="_blank" rel="noopener noreferrer">按收件人和参数选择推送方式</a>
 
-为了方便不同的用户群体，不同的使用场景，更快捷方便的发送消息，我们目前支持了2种使用WxPusher的方式。
+# 极简推送 SPT :id=spt
 
-> - **请注意，这2种发送方式，身份标志不一样，不可以相互迁移或者切换;**
-> - **在有条件的情况下，强烈建议使用第一种方式，能力更佳完善。**
+SPT（Simple Push Token）指定收件人。持有令牌的人可以给该账号发消息。请勿把令牌放进公开仓库、截图、日志或 AI 对话。
 
-发送方式|优点、缺点和适用场景
-:--:|:--
-标准推送【推荐】<br/>(标准应用开发)|<ul><li>发送消息和接收消息的不是同一个人</li><li>可以管理接收消息的用户</li><li>可以支持上行消息等高级功能</li><li>适合有一定开发经验的开发者</li><li>无特殊限制，具体可以查看<a href="#/?id=limit">限制说明</a></li></ul>
-极简推送<br/>（SPT一键推送）|<ul><li>发送消息和接收消息的是同一个人</li><li>非常简单，无需登陆，创建应用等</li><li>简单发送消息能力，无法管理消息和接收者</li><li>适合无经验但是想简单发送消息的用户</li><li>最多一次发送给10个人，具体说明请查看<a href="#/?id=spt">极简推送接口</a></li></ul>
+## 获取SPT
+
+<a class="video-guide" href="/tutorials/?v=simple&amp;step=get-spt" target="_blank" rel="noopener noreferrer">在哪里获取 SPT？</a>
 
 
+在手机「我的 → SPT」复制当前令牌，或用微信扫描下方二维码，按提示获取以 `SPT_` 开头的完整令牌。
 
-# 方式一：标准推送 :id=standard
+![获取SPT](https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg  ':size=200')
+
+在其他系统展示获取入口时，可以引用以下永久二维码地址。
+
+<textarea readonly style="width:100%;height:60px;">
+https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg
+</textarea>
+
+<a id="发送消息-1"></a>
+
+## 用 SPT 发送消息
+
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=one-line-send" target="_blank" rel="noopener noreferrer">用一行 curl 命令发送提醒</a>
+
+**GET 试发**
+
+```bash
+curl "https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello"
+```
+
+路径中的令牌和正文需分别做 URL 编码。GET 按 HTML 处理正文，完整链接可能留在浏览器历史和访问日志里。正式脚本、含斜杠或较长的消息建议用 POST。
+
+**POST 发送**
+
+向 `https://wxpusher.zjiecode.com/api/send/message/simple-push` 提交 `application/json`。给一个人发送只需要两个字段。
+
+```json
+{"spt":"SPT_xxx","content":"备份完成"}
+```
+
+给少量收件人发送，用 `sptList` 传数组。
+
+```json
+{"sptList":["SPT_xxx","SPT_yyy"],"content":"备份完成","summary":"任务提醒","contentType":1}
+```
+
+- `spt` 与 `sptList` 至少提供一个。两者一起传时合并去重，最多 10 个不同令牌。
+- `content` 必填，最多 40000 个字符。原文和转换后的 HTML 均不能超过 65535 个 UTF-8 字节，超限返回 `1001`。详见<a href="#/?id=limit">限制说明</a>。
+- `contentType` 可选，默认 `1` 纯文本，也可用 `2` HTML（只传 body 内的内容）或 `3` Markdown。
+- `summary` 可选，最长 100 个字符。省略时取正文开头，各端展示长度可能不同。
+- `url` 可选，最长 1000 个字符，支持[自定义 URL Scheme](url-scheme.md)。以 `javascript:`、`vbscript:`、`data:` 开头的链接会被忽略。
+
+## 验证接收
+
+检查顶层 `code`、`data` 中的目标数量和每个目标的 `code`。`1000` 表示相应任务已受理，实际收件请以客户端消息列表为准。若有失败，检查 `msg` 和对应目标的 `status`。响应可能含 SPT，请先脱敏再分享。
+
+[查看 Python 脚本、AI 任务与服务器告警示例](https://wxpusher.zjiecode.com/docs/integrations.html) · [通知排障](https://wxpusher.zjiecode.com/docs/spt.html#check)
+
+# 标准推送 API :id=standard
+需要订阅、群发或回调时使用本节。只给自己发通知，可直接使用<a href="#/?id=spt">极简推送 SPT</a>。
+
 ## 名词解释
 - 应用
 
-对应你的一个项目 ，主要用来做鉴权，资源隔离等（类比使用高德地图SDK、微信登录等，都会先新建一个应用），每个应用拥有独立的名字，二维码，回调地址，调用资源，鉴权信息等，发送消息第一步，需要先新建一个应用。
+对应你的一个项目 ，主要用来做鉴权，资源隔离等（类比使用高德地图SDK、微信登录等，都会先新建一个应用），每个应用拥有独立的名字，二维码，回调地址，调用资源，鉴权信息等。使用标准推送时，需要先新建一个应用。
 
 简单的理解，你有一个抢火车票的项目，抢到票了需要给用户发送信息；你还有一个服务器报警的项目，服务器有异常的时候，给相关负责人发送信息，这2个的用途是不一样的，你就可以创建2个应用来分别发送他们的信息。
 
@@ -196,9 +125,11 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 应用的身份标志，这个只能开发者你本人知道 ，拥有APP_TOKEN，就可以给对应的应用的用户发送消息 ，所以请严格保密，不要发送到github之类的地方。
 - UID
   
-微信用户标志，在单独给某个用户发送消息时，来说明要发给哪个用户。
+WxPusher 用户的标识。在标准推送中，使用 UID 指定已订阅应用的收件人。
 
 ## 快速接入
+
+本节介绍标准推送。个人脚本请看<a href="#/?id=spt">极简推送 SPT</a>。
 
 ### 整体架构
 
@@ -349,7 +280,7 @@ Topic只能无差别群发，不能针对用户定制消息，用户关注以后
 - GET接口
   GET接口是对POST接口的阉割，主要是为了某些情况下调用方便，只支持对文字（contentType=1）的发送，举例：
   ```
-  https://wxpusher.zjiecode.com/api/send/message/?appToken=AT_qHT0cTQfLwYOlBV9cJj9zDSyEmspsmyM&content=123&uid=c1BcpqxEbD8irqlGUh9BhOqR2BvH8yWZ&url=http%3a%2f%2fwxpusher.zjiecode.com
+  https://wxpusher.zjiecode.com/api/send/message/?appToken=AT_xxx&content=123&uid=UID_xxx&url=http%3a%2f%2fwxpusher.zjiecode.com
   ```
   请求参数支持：appToken、**uid**、**topicId**、content、url、verifyPayType ，其中content和url请进行urlEncode编码。
 
@@ -537,81 +468,186 @@ https://wxpusher.zjiecode.com/api/fun/scan-qrcode-uid?code=xxxxx
 
 **SDK是开发者们贡献，可能不包括最新的API或者功能，功能以本文的的HTTP接口为准，也欢迎你提PR给我们。**
 
-# 方式二：极简推送 :id=spt
+# 第三方系统对接
 
-**极简推送，不需要注册用户，登陆后台，创建应用，获取appToken等。**
+## 脚本、服务器告警与 AI 任务
 
-为了避免用户理解太多概念，导致接入困难，部分**自己给自己发送消息的场景**，可以使用极简推送方式。
+只给自己发消息，直接用 SPT 即可。参考 [Python 标准库示例](https://wxpusher.zjiecode.com/docs/integrations.html#python) 和 [AI 任务完成通知](https://wxpusher.zjiecode.com/docs/integrations.html#agent)。
 
-比如：部分开源商城订单系统，下单后给用户发送消息；短信转发系统等；之前需要用户创建应用，获取appToken，关注应用，填写UID等等，对普通用户来说，成本太高。
+## 万能发送接口（任意系统的 Webhook）
 
-极简推送只需要2步就可以完成推送：
-- 获取推送的SPT（simple push token，极简推送的身份ID，用于确定你要把消息推送给谁）
-- 调用http接口进行消息推送
+阿里云云监控、腾讯云可观测、Grafana、Uptime Kuma、GitHub 等系统，大多只需要填一个 Webhook 地址，但每个系统发出的数据格式都不一样。在管理后台 **【[消息管理 → 万能发送接口](https://wxpusher.zjiecode.com/admin/main/message/adapter)】** 生成一个地址填进去，JSON、表单、XML、纯文本都能接收，整理好后推送到手机和电脑。原本推送给钉钉机器人、Server酱、Bark 的脚本，换个地址就能用。
 
-## 获取SPT
+内置规则不够用时，可以自己配置解析规则：粘贴一段对方发来的数据，点选字段就能生成模板，实时预览效果，使用非常简单。
 
-<a class="video-guide" href="/tutorials/?v=simple&amp;step=get-spt" target="_blank" rel="noopener noreferrer">在哪里获取 SPT？</a>
+![配置解析规则](imgs/auto_adapter/auto_adapter_3.png  ':size=800')
+
+详细介绍：[WxPusher 万能消息发送接口](auto-adapter.md)。
+
+## 青龙面板
+
+青龙面板已经支持 WxPusher，可将定时脚本的执行结果、失败告警等通知推送到手机和电脑。
+
+个人定时任务通知可参考[青龙面板使用 WxPusher 极简推送教程](qinglong-wxpusher-spt.md)，扫码获取 SPT 后填入青龙面板即可。
+
+青龙面板需要按用户或主题管理通知时，选择<a href="#/?id=standard">标准推送</a>。
+
+## MoviePilot
+
+MoviePilot（NAS 媒体库自动化管理工具）可以通过 WxPusher 插件，把下载、入库、订阅、系统告警等通知推送到手机和电脑。
+
+个人 NAS 通知可参考[MoviePilot 使用 WxPusher 推送通知教程](moviepilot-wxpusher-spt.md)，在插件市场安装「WxPusher消息通知」，扫码获取 SPT 后填入即可。
+
+如果需要给多人群发，也可以在插件里切换为<a href="#/?id=standard">标准推送</a>，使用应用、UID、主题等更完整的能力。
 
 
-直接扫描下面二维码即可获取你的推送SPT
+# 介绍
 
-![获取SPT](https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg  ':size=200')
+> 本文档由 WxPusher 官方维护，最后更新：2026-12-18。接口字段、限制和线上行为以本文档为准。
 
-如果需要在你的系统里面展示这个二维码，你可以使用下面的永久链接:
+## 什么是WxPusher
 
-<textarea readonly style="width:100%;height:60px;">
-https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg
-</textarea>
+[**WxPusher消息推送平台**](https://wxpusher.zjiecode.com/) 是四川思明今创科技有限公司旗下的一套实时消息推送服务平台：早期以微信公众号为主要触达通道，**当前主推独立全平台客户端接收**（各安卓厂商推送、iOS APNs、鸿蒙 Push Kit、桌面端 WebSocket 长连接等），并支持 **微信 ClawBot（iLink）** 等补充渠道；你可通过 HTTP API 将消息投递到用户已绑定的端上。
+你可以使用 [**WxPusher**](https://wxpusher.zjiecode.com/) 来做服务器报警通知、抢课通知、抢票通知，信息更新提示等。
 
-> **请勿泄漏SPT，SPT泄漏后，任意用户都可以给你发送消息！！！**
+**WxPusher 提供覆盖 Android（各厂商）、iOS、鸿蒙、macOS、Windows、Linux 的全平台客户端，手机和电脑都能实时收消息，且<font color="red">客户端全部开源、可自由审计</font>。** 为提升到达率与稳定性，建议用户安装 WxPusher 客户端并按需开启各推送渠道。<a href="#/?id=app-download">查看下载APP</a>
 
-## 发送消息
+消息的 `url` 支持自定义 URL Scheme，Android、iOS、鸿蒙 App 可打开第三方 App，也可设置点击通知后直接打开，详见[使用说明](url-scheme.md)。
 
-<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=one-line-send" target="_blank" rel="noopener noreferrer">用一行 curl 命令发送提醒</a>
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=overview" target="_blank" rel="noopener noreferrer">认识 WxPusher · 1 分 39 秒</a> <a href="/tutorials/" target="_blank" rel="noopener noreferrer">全部视频教程</a>
 
-- GET请求极简发送
+## demo演示程序
 
-    把你上一步获取到的SPT，放在下面的链接里面
+下方演示使用标准推送，需要获取 UID。给自己发通知可直接用 [SPT](https://wxpusher.zjiecode.com/docs/spt.html)。
 
-    直接请求：https://wxpusher.zjiecode.com/api/send/message/你获取到的SPT/你要发送的内容
+标准推送演示：[https://wxpusher.zjiecode.com/demo/](https://wxpusher.zjiecode.com/demo/)
 
-- POST请求极简发送
+演示程序源代码：[https://github.com/wxpusher/wxpusher-sdk-java/](https://github.com/wxpusher/wxpusher-sdk-java/)
 
-    请求方式：POST
+管理后台：[https://wxpusher.zjiecode.com/admin/](https://wxpusher.zjiecode.com/admin/)　<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=mobile-console" target="_blank" rel="noopener noreferrer">手机上的开发者后台在哪里？</a>
 
-    请求URL：https://wxpusher.zjiecode.com/api/send/message/simple-push
+> 请一定不要调用demo程序，直接给用户发送消息！！！
 
-    请求格式：Content-Type:application/json
+## APP效果预览
 
-    `content` 使用与标准推送相同的长度规则：最多 40000 个字符，原文及服务端转换后的 HTML 均不能超过 65535 个 UTF-8 字节。具体说明见[限制说明](#/?id=limit)。
+<a href="#/?id=app-download">点击查看下载APP</a>
 
-    请求内容：
+用户登录|消息列表|消息详情|个人中心
+:--:|:--:|:---:|:---:
+![登录](imgs/login.jpg  ':size=250')|![消息列表](imgs/message-list.jpg  ':size=250')|![消息详情](imgs/message-detail.jpg  ':size=250')|![个人中心](imgs/profile.jpg  ':size=250')
 
-```json
-//JSON不支持注释，发送的时候，需要删除注释。
-{
-    //推送内容，必传
-    "content":"<h1>极简推送</h1><br/><p style=\"color:red;\">欢迎你使用WxPusher，推荐使用HTML发送</p>",
-    //消息摘要；接口侧最长100，可以不传，不传默认截取 content 前面内容。各端通知/卡片实际展示可能更短（如部分场景约20字）。
-    "summary":"消息摘要",
-    //内容类型 1表示文字  2表示html(只发送body标签内部的数据即可，不包括body标签，推荐使用这种) 3表示markdown 
-    "contentType":2,
-    //发送SPT，如果发送给一个用户，直接传simplePushToken就行了，不用传simplePushTokenList
-    "spt":"SPT_xx1",
-    //发送SPT，如果发送给多个用户，只传simplePushTokenList即可，请注意，【这是一个数组】！！，最多不能超过10个
-    "sptList":["SPT_xx1","SPT_xx2"],
-    //原文链接，可选，最长1000字符；支持自定义URL Scheme打开第三方App，点击通知直接打开需用户在App内设置；javascript:、vbscript:、data: 开头的链接会被忽略，消息照常发送
-    "url":"https://wxpusher.zjiecode.com",
-}
+## 微信ClawBot效果预览
+微信内收到推送的预览 | 渠道激活方式
+:--:|:--:
+![微信 ClawBot 消息预览](imgs/ilink-preview.png  ':size=280') | ![微信 ClawBot 激活方式](imgs/ilink-active.png  ':size=280')
 
-```
 
-自定义 Scheme 的用法见[使用说明](url-scheme.md)。
+
+
+# 消息接收通道
+
+为了追求更好的用户体验，WxPusher 打造了**覆盖手机与电脑的全平台客户端**：手机端支持 **Android（各厂商）、iOS、鸿蒙**，电脑端支持 **macOS、Windows、Linux**，全平台都能实时接收消息，而且<font color="red">客户端全部开源、可自由审计</font>。
+
+## 全平台下载 :id=app-download
+
+<a class="video-guide" href="/tutorials/?v=intro-mobile&amp;step=platforms" target="_blank" rel="noopener noreferrer">手机和电脑支持哪些平台？</a>
+
+各端形态、推送方式与开源情况一览：
+
+| 平台 | 形态 | 推送方式 | 是否开源 |
+| :--- | :--- | :--- | :--- |
+| Android（小米/华为/荣耀/OPPO/VIVO/魅族等） | 手机 App | 各厂商系统推送，后台免保活 | ✅ 开源 |
+| iOS | 手机 App | APNs 苹果系统推送 | ✅ 开源 |
+| 鸿蒙 HarmonyOS Next | 手机 App | Push Kit 系统级推送，后台免保活 | ✅ 开源 |
+| macOS | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
+| Windows | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
+| Linux | 桌面客户端 | WebSocket 长连接 + 系统通知 | ✅ 开源 |
+
+**统一下载入口（手机 + 电脑全平台）：[https://wxpusher.zjiecode.com/download/](https://wxpusher.zjiecode.com/download/)**
+
+- 扫码下面二维码下载
+
+>![扫码下载客户端](imgs/app-download-qrcode.png  ':size=100')
+
+## iOS苹果客户端
+
+已经支持iPhone手机，支持APNs后台推送，用户体验更佳，支持iOS 14+，下载方式如下：
+- 打开AppStore（苹果应用商店），搜索：WxPusher，下载安装
+- [点击这里的链接](https://apps.apple.com/cn/app/wxpusher%E6%B6%88%E6%81%AF%E6%8E%A8%E9%80%81%E5%B9%B3%E5%8F%B0/id6444387603)，直接打开并下载应用
+
+![iOS客户端](imgs/ios-list.jpg  ':size=500')
+
+## Android客户端
+
+### 应用下载
+目前Android客户端已经适配国内主要厂商，支持厂商后台推送，无须保持后台运行也可以接收消息。
+- 下载链接
+[https://wxpusher.zjiecode.com/download/](https://wxpusher.zjiecode.com/download/)
+
+- 扫码下面二维码下载
+
+>![Android客户端](imgs/app-download-qrcode.png  ':size=100')
+
+### 当前厂商适配情况
+
+各大应用市场搜索【WxPusher】或者 【WxPusher消息推送平台】 可以下载
+
+| 品牌\市场 | 后台推送支持情况 | 应用市场上架 |
+| :--- | :--- | :--- |
+| 小米 | ✅ 完全支持后台接收消息 | ✅是 |
+| 华为 | ✅ 完全支持后台接收消息 | ✅是 |
+| 苹果 | ✅ 完全支持后台接收消息 | ✅是 |
+| 荣耀 | ✅ 完全支持后台接收消息 | ✅是 |
+| OPPO | ✅ 完全支持后台接收消息 | ✅是 |
+| VIVO | ✅ 完全支持后台接收消息 | ✅是 |
+| 魅族 | ✅ 完全支持后台接收消息 | ✅是 |
+| 其他安卓手机 | ⚠️ 已实现后台保活接收消息 | - |
+| 应用宝 | - | ✅是 |
+
+## 鸿蒙客户端（HarmonyOS Next）
+
+面向 **HarmonyOS Next（纯鸿蒙）** 的原生客户端，使用 ArkTS + ArkUI 开发，与 Android / iOS 功能对齐。
+
+- **系统级推送**：直接对接鸿蒙 **Push Kit**，无需后台保活即可接收消息，体验更佳；
+- **下载方式**：在华为应用市场（AppGallery）搜索「WxPusher消息推送平台」，或前往[下载页](https://wxpusher.zjiecode.com/download/)；
+- **开源仓库**：<a href="https://github.com/wxpusher/wxpusher_app_harmoney" target="_blank">https://github.com/wxpusher/wxpusher_app_harmoney</a>
+
+## 桌面客户端（macOS / Windows / Linux）
+
+面向电脑用户的桌面客户端，基于 Electron + React 构建，**macOS、Windows、Linux 三大系统全覆盖**，开着电脑就能实时收消息，体验稳定完整。
+
+- **实时推送**：主进程维护 WebSocket 长连接接收消息，并以系统通知提醒；
+- **完整能力**：扫码登录、消息列表 / 搜索 / 已读 / 批量删除、消息详情、桌面托盘后台驻留、开机自启、自动更新；
+- **下载方式**：前往[下载页](https://wxpusher.zjiecode.com/download/)，提供 苹果电脑（Apple 芯片 / Intel）dmg、Windows exe、Linux deb / rpm 安装包；
+- **开源仓库**：<a href="https://github.com/wxpusher/wxpusher-desktop" target="_blank">https://github.com/wxpusher/wxpusher-desktop</a>
+
+## 微信 ClawBot（iLink）推送渠道
+
+除 App 内各厂商推送、APNs、WebSocket 长连接等通道外，WxPusher 还支持通过 **微信ClawBot**（微信龙虾渠道）向已绑定用户发送文本通知。
+>目前仅支持发送消息，暂不支持上行消息。
+
+- **使用方式**：用户在 **WxPusher App** 内按引导完成微信 ClawBot（iLink）绑定（在我的-推送渠道-绑定微信ClawBot，可以参考<a target="__black" href="https://mp.weixin.qq.com/s/lYVNMLRtTNNjKKD7NLZxiA">微信 ClawBot（iLink）绑定说明</a>）。
+- **与 API 的关系**：开发者侧仍使用既有的发送接口；是否走 iLink 由用户是否在 App 中绑定并启用该渠道决定，**不改变极简推送或标准推送的发送方式**。
+- **渠道侧限制（重要）**：用户每在微信侧 **激活** 该渠道后，**24 小时内通过该通道最多接收 10 条推送**；用尽后需用户向 ClawBot **回复任意内容** 再次激活，方可继续通过该通道接收；渠道即将失效时，用户可能在 App 或微信侧收到激活提醒。
+- **说明**：上述条数与时效来自微信平台 iLink 能力与 WxPusher 投递策略，与下文「单次请求的 UID 数量、全站发送 QPS」等**接口级限制相互独立**。
+
+微信内收到推送的预览 | 渠道激活方式（示意）
+:--:|:--:
+![微信 ClawBot 消息预览](imgs/ilink-preview.png  ':size=280') | ![微信 ClawBot 激活方式](imgs/ilink-active.png  ':size=280')
+
+## 客户端开源
+
+WxPusher 各端客户端均已开源，欢迎查看、审计源码，也欢迎提交 PR 参与共建：
+
+- **Android / iOS 客户端**：<a href="https://github.com/wxpusher/wxpusher-app" target="_blank">https://github.com/wxpusher/wxpusher-app</a>
+- **鸿蒙客户端（HarmonyOS Next）**：<a href="https://github.com/wxpusher/wxpusher_app_harmoney" target="_blank">https://github.com/wxpusher/wxpusher_app_harmoney</a>
+- **桌面客户端（macOS / Windows / Linux）**：<a href="https://github.com/wxpusher/wxpusher-desktop" target="_blank">https://github.com/wxpusher/wxpusher-desktop</a>
+
+各端均采用「四川思明今创科技有限公司客户端开源协议」，可自由查看和审计全部源代码，具体条款以各仓库的 LICENSE 为准。
 
 # 回调说明 :id=callback
 
-> 请注意：只有方式一（标准推送）才支持回调
+> 请注意：只有标准推送才支持回调
 
 当用户关注应用或者发送命令消息到公众号的时候，WxPusher会将消息推送给你。
 如果你没有后台服务，也可以轮训，参考<a href="#/?id=query-uid">查询扫码用户UID</a>接口。
@@ -808,7 +844,7 @@ sign = hmac.new(settingSignKey.encode(), canonical.encode(), hashlib.sha256).hex
 
 # 消息产品收费
 
-> 请注意：只有方式一（标准推送）才支持消息产品收费
+> 请注意：只有标准推送才支持消息产品收费
 
 <p style="font-size:1.1em;font-weight:600">请注意，此收费是指：消息开发者，通过WxPusher向消息接收者收费，<font color="red">而不是指WxPusher向开发者或者用户收费</font>。</p>
 
@@ -900,35 +936,6 @@ sign = hmac.new(settingSignKey.encode(), canonical.encode(), hashlib.sha256).hex
 3. 如果你是新接入，你可以先联系微信客服wxpusher-kefu，确定可以上架，再进行开发，避免浪费时间；
 4. 提交后，为了尽快审核，你可以主动联系微信客服wxpusher-kefu沟通；
 5. 上架后，请持续服务，连续3天不推送消息，系统会发消息提醒你，连续6天不提送消息，系统自动下架产品。
-
-# 第三方系统对接
-
-## 万能发送接口（任意系统的 Webhook）
-
-阿里云云监控、腾讯云可观测、Grafana、Uptime Kuma、GitHub 等系统，大多只需要填一个 Webhook 地址，但每个系统发出的数据格式都不一样。在管理后台 **【[消息管理 → 万能发送接口](https://wxpusher.zjiecode.com/admin/main/message/adapter)】** 生成一个地址填进去，JSON、表单、XML、纯文本都能接收，整理好后推送到手机和电脑。原本推送给钉钉机器人、Server酱、Bark 的脚本，换个地址就能用。
-
-内置规则不够用时，可以自己配置解析规则：粘贴一段对方发来的数据，点选字段就能生成模板，实时预览效果，使用非常简单。
-
-![配置解析规则](imgs/auto_adapter/auto_adapter_3.png  ':size=800')
-
-详细介绍：[WxPusher 万能消息发送接口](auto-adapter.md)。
-
-## 青龙面板
-
-青龙面板已经支持 WxPusher，可将定时脚本的执行结果、失败告警等通知推送到手机和电脑。
-
-如果你只想尽快收到任务通知，可以参考：[青龙面板使用 WxPusher 极简推送教程](qinglong-wxpusher-spt.md)，扫码获取 SPT 后填入青龙面板即可。
-
-如果你略懂技术，推荐优先使用<a href="#/?id=standard">方式一：标准推送</a>接入，能够使用应用、UID、主题和回调等更完整的能力；青龙面板同样支持标准推送配置。
-
-## MoviePilot
-
-MoviePilot（NAS 媒体库自动化管理工具）可以通过 WxPusher 插件，把下载、入库、订阅、系统告警等通知推送到手机和电脑。
-
-如果你只想尽快收到通知，可以参考：[MoviePilot 使用 WxPusher 推送通知教程](moviepilot-wxpusher-spt.md)，在插件市场安装「WxPusher消息通知」，扫码获取 SPT 后填入即可。
-
-如果需要给多人群发，也可以在插件里切换为<a href="#/?id=standard">方式一：标准推送</a>，使用应用、UID、主题等更完整的能力。
-
 
 # 限制说明 :id=limit
 WxPusher是免费的推送服务，为了能更好的服务大家，这里说明一下系统相关数据限制

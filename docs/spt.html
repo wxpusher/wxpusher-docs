@@ -1,29 +1,105 @@
 <!doctype html>
-<!-- SEO/GEO 主要落地页：推送助手、个人通知助手与 SPT 极简推送。 -->
-<html lang="zh-CN"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WxPusher 推送助手 | SPT 个人消息通知与微信提醒</title>
-  <meta name="description" content="把 WxPusher 作为个人消息推送助手：无需注册和创建应用，获取 SPT 后通过 GET 或 POST 发送消息，接收服务器告警、脚本通知、微信提醒和多端实时通知。">
-  <meta name="keywords" content="消息推送助手,个人通知助手,SPT,发送消息,微信通知,微信提醒,脚本通知,服务器告警,Push通知,免费推送">
-  <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://wxpusher.zjiecode.com/docs/spt.html"><meta property="og:type" content="article"><meta property="og:title" content="WxPusher SPT 个人消息推送助手"><meta property="og:description" content="使用 SPT 发送个人脚本、服务器告警和微信消息提醒。"><meta property="og:url" content="https://wxpusher.zjiecode.com/docs/spt.html"><meta property="og:image" content="https://wxpusher.zjiecode.com/imgs/logo512.png"><link rel="stylesheet" href="seo-page.css"><link rel="icon" href="/favicon.ico">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"使用 WxPusher 极简推送 SPT 发送消息","description":"扫码获取 SPT 并通过 HTTP 接口发送个人通知。","totalTime":"PT5M","step":[{"@type":"HowToStep","name":"获取 SPT","text":"扫描官方二维码获取专属 Simple Push Token。"},{"@type":"HowToStep","name":"调用接口","text":"把 SPT 和消息内容放入 GET 地址，或调用 simple-push POST 接口。"},{"@type":"HowToStep","name":"验证接收","text":"在 WxPusher 客户端中确认收到测试消息。"}]}</script>
-</head><body>
-<header><nav class="nav" aria-label="主导航"><a class="brand" href="/">WxPusher</a><div class="nav-links"><a href="/docs/">完整文档</a><a href="api-reference.html">标准推送</a><a href="integrations.html">集成教程</a></div></nav></header>
-<main class="page"><article><h1>WxPusher 极简推送 SPT</h1><p class="lede">SPT（Simple Push Token）适合个人脚本给自己发送通知。它不要求注册、登录后台、创建应用或管理 UID。</p>
-  <p class="article-meta">由 WxPusher 维护 · 最后更新：2026-10-10</p>
-  <div class="callout"><strong>安全提醒：</strong>SPT 相当于你的推送凭证。不要把真实 SPT 放进公开代码、日志、截图或仓库；泄漏后其他人也能给你发送消息。</div>
-  <h2>第一步：获取 SPT</h2><p>扫描<a href="/docs/#/?id=spt">官方文档中的 SPT 二维码</a>，按提示取得以 <code>SPT_</code> 开头的令牌。</p>
-  <h2>第二步：发送测试消息</h2><h3>GET：最简单</h3><pre><code>https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/任务执行完成</code></pre><p>请对 SPT 和消息内容进行 URL 编码，避免空格、斜杠或中文造成解析问题。</p>
-  <p><strong>内容长度：</strong><code>content</code> 最多 40000 个字符；原文及服务端转换后的 HTML 均不能超过 65535 个 UTF-8 字节，超限时返回业务码 1001。</p>
-  <h3>POST：支持更多字段</h3><pre><code>curl -X POST https://wxpusher.zjiecode.com/api/send/message/simple-push \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "content": "备份任务执行完成",
-    "summary": "任务通知",
-    "contentType": 1,
-    "spt": "SPT_xxx"
-  }'</code></pre>
-  <p>POST 请求的 <code>url</code> 也支持自定义 URL Scheme，可在手机端打开第三方 App，详见<a href="/docs/#/url-scheme">使用说明</a>。</p>
-  <h2>第三步：验证接收</h2><p>发送测试消息后，在 WxPusher 手机或桌面客户端的消息列表中确认消息正文，并检查系统通知是否正常出现。如果消息已进入列表但没有通知提醒，请确认客户端已登录、系统通知权限已开启，并参考<a href="open-app-note/">手机通知设置与排障说明</a>。</p>
-  <h2>什么时候改用标准推送？</h2><p>需要管理多个用户、通过 Topic 群发、接收关注或上行回调、查询用户列表时，应使用<a href="api-reference.html">标准推送</a>。极简推送一次最多可向 10 个 SPT 发送，适合轻量、自用场景。</p>
-  <h2>常见用途</h2><ul><li>青龙面板定时任务成功或失败通知</li><li>NAS 下载、入库与备份结果</li><li>个人服务器健康检查和证书到期提醒</li><li>家庭自动化与数据采集脚本通知</li></ul>
-</article></main><footer><div class="page">WxPusher 官方开发文档 · <a href="/download/">下载客户端</a></div></footer></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>一行代码给自己发消息 | WxPusher 极简推送 SPT，无需创建应用</title>
+  <meta name="description" content="在 WxPusher 手机客户端复制 SPT 或扫码获取，一条 HTTP 请求给自己发通知。无需创建应用、appToken 或 UID。提供浏览器、cURL、Python 示例和微信 ClawBot 排障。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://wxpusher.zjiecode.com/docs/spt.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="一行代码给自己发消息 | WxPusher 极简推送 SPT">
+  <meta property="og:description" content="复制 SPT，发一条 HTTP 请求。个人脚本、服务器告警和 NAS 通知无需创建应用或获取 UID。">
+  <meta property="og:url" content="https://wxpusher.zjiecode.com/docs/spt.html">
+  <meta property="og:image" content="https://wxpusher.zjiecode.com/imgs/logo512.png">
+  <link rel="stylesheet" href="seo-page.css?v=20261218">
+  <link rel="icon" href="/favicon.ico">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "用 WxPusher 极简推送 SPT 给自己发消息",
+    "description": "获取 SPT 后用一条 HTTP 请求给自己发通知，无需创建应用、appToken 或 UID。",
+    "dateModified": "2026-12-18",
+    "url": "https://wxpusher.zjiecode.com/docs/spt.html",
+    "step": [
+      {"@type":"HowToStep","name":"获取 SPT","text":"在手机「我的 → SPT」复制当前令牌，或用微信扫码获取。"},
+      {"@type":"HowToStep","name":"发送测试消息","text":"替换测试链接中的 SPT_xxx，在浏览器打开一次，在同一账号的客户端消息列表确认收件。"}
+    ]
+  }
+  </script>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="/">WxPusher</a>
+    <div class="nav-links"><a href="/docs/">完整文档</a><a href="api-reference.html">标准推送</a><a href="integrations.html">集成教程</a></div>
+  </nav>
+</header>
+<main class="page">
+  <article class="spt-guide">
+    <h1>用一行代码给自己发消息</h1>
+    <p class="lede">WxPusher 极简推送只需一个 SPT（Simple Push Token）和一条 HTTP 请求。无需注册开发者账号、创建应用、获取 appToken 或 UID。</p>
+    <section id="get" class="get-token">
+      <div>
+        <h2>1. 获取 SPT</h2>
+        <p>打开 <a href="/download/">WxPusher 手机客户端</a>，进入「我的 → SPT」，点「当前 SPT」旁的「复制」。也可以用微信扫码获取。</p>
+        <p>手机上可点「使用示例 → 复制链接」直接试发。<a href="/tutorials/?v=simple&amp;step=get-spt">看操作视频</a></p>
+      </div>
+      <figure id="qr">
+        <img src="https://wxpusher.zjiecode.com/api/qrcode/RwjGLMOPTYp35zSYQr0HxbCPrV9eU0wKVBXU1D5VVtya0cQXEJWPjqBdW3gKLifS.jpg" width="160" height="160" alt="用微信扫描此二维码获取个人 SPT">
+        <figcaption>微信扫码获取 SPT</figcaption>
+      </figure>
+    </section>
+    <h2>2. 发送测试消息</h2>
+    <p>替换 <code>SPT_xxx</code> 后用浏览器打开，在同一账号的客户端查看 <code>Hello</code>。</p>
+    <pre class="test-url"><code>https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello</code></pre>
+    <p><strong>每次打开或刷新都会发送。</strong>拿到链接的人也能给你发消息。请勿分享真实令牌、完整链接、响应或截图。<a href="#check">没收到消息？</a></p>
+    <h2>脚本里怎么用？</h2>
+    <p>在本地环境变量 <code>WXPUSHER_SPT</code> 中配置完整令牌。用 cURL 试发短消息时，GET 路径里的令牌和正文需分别做 URL 编码。</p>
+    <pre><code>curl -sS "https://wxpusher.zjiecode.com/api/send/message/${WXPUSHER_SPT}/Hello"</code></pre>
+    <p>GET 按 HTML 处理正文，URL 可能出现在历史记录和访问日志中。长期运行的脚本、含斜杠的路径或较长的消息建议使用 POST。以下示例使用 Bash 和 jq，输出只保留结果码。</p>
+    <pre><code>jq -n '{spt: env.WXPUSHER_SPT, content: "备份完成"}' |
+  curl -sS -H 'Content-Type: application/json' --data-binary @- \
+    https://wxpusher.zjiecode.com/api/send/message/simple-push |
+  jq '{code, targets: [.data[]?.code]}'</code></pre>
+    <p>单人只需 <code>spt</code> 和 <code>content</code>。多人使用 <code>sptList</code>，一次最多 10 个不同 SPT。可选 <code>summary</code>、<code>contentType</code> 和 <a href="/docs/#/url-scheme">原文链接 url</a>。正文最多 40000 个字符，原文和转换后的 HTML 均不能超过 65535 个 UTF-8 字节，超限返回 <code>1001</code>。</p>
+    <p><a href="integrations.html#python">Python 发送服务器告警</a> · <a href="integrations.html#agent">AI Agent 完成提醒</a> · <a href="qinglong-wxpusher-spt.html">青龙面板</a> · <a href="moviepilot-wxpusher-spt.html">MoviePilot</a> · <a href="/docs/#/?id=spt">完整字段</a></p>
+    <h2 id="check">发送成功，为什么没收到通知？</h2>
+    <ol class="steps">
+      <li><strong>核对发送结果。</strong>检查顶层 <code>code</code>，再核对 <code>data</code> 中的目标数量和每项 <code>code</code>。目标码为 <code>1000</code> 表示任务已受理。失败时看 <code>msg</code> 和目标的 <code>status</code>，确认令牌完整且仍有效。</li>
+      <li><strong>查看消息列表。</strong>确认接收端登录的是获取 SPT 的账号。列表有消息但没有横幅时，检查静音、系统通知权限和<a href="open-app-note/">手机后台设置</a>。</li>
+      <li><strong>检查微信渠道。</strong>扫码获取 SPT 不会自动开启微信通知。在 App「我的 → 推送渠道」绑定微信 ClawBot，并在微信中激活。激活后 24 小时内最多接收 10 条，过期或用尽后向 ClawBot 回复任意内容再次激活。</li>
+    </ol>
+    <h2>什么时候需要创建应用？</h2>
+    <p>给自己发通知可以一直使用 SPT。需要管理用户订阅、通过 Topic 群发或处理回调时，使用<a href="api-reference.html">标准推送 API</a>。两种凭证不能互换。</p>
+    <p class="article-meta">由 WxPusher 维护 · 最后更新于 2026-12-18</p>
+  </article>
+</main>
+<footer><div class="page">WxPusher 官方开发文档 · <a href="/download/">下载客户端</a></div></footer>
+<script>
+  // 只复制带占位符的公开示例，不在网页上收集用户的 SPT。
+  if (navigator.clipboard) {
+    document.querySelectorAll('pre').forEach(pre => {
+      const button = document.createElement('button');
+      button.className = 'copy-example';
+      button.textContent = '复制';
+      button.setAttribute('aria-live', 'polite');
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code');
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = '已复制';
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          button.textContent = '请手动复制';
+        }
+        clearTimeout(button.timer);
+        button.timer = setTimeout(() => { button.textContent = '复制'; }, 2000);
+      });
+      pre.prepend(button);
+    });
+  }
+</script>
+</body>
+</html>

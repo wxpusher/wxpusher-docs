@@ -160,5 +160,5 @@ https://wxpusher.zjiecode.com/api/send/message
 - [MoviePilot 项目主页](https://github.com/jxxghp/MoviePilot)
 - [MoviePilot 插件开发文档](https://github.com/jxxghp/MoviePilot-Plugins)
 - [WxPusher 官方文档：极简推送](https://wxpusher.zjiecode.com/docs/#/?id=spt)
-- [WxPusher 官方文档：方式一（标准推送）](https://wxpusher.zjiecode.com/docs/#/?id=standard)
+- [WxPusher 官方文档：标准推送](https://wxpusher.zjiecode.com/docs/#/?id=standard)
 - [WxPusher 全平台客户端下载](https://wxpusher.zjiecode.com/download/)
