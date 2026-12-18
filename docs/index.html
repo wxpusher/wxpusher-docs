@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WxPusher 接入教程 | 给自己发消息与业务系统推送 API</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="给自己发消息，获取 SPT 后一条 HTTP 请求即可，无需创建应用、appToken 或 UID。业务系统可用标准推送 API 管理订阅、群发和回调。">
+  <meta name="description" content="WxPusher 把脚本和应用的通知推送到手机和电脑。给自己发消息只需一个 SPT 和一条 HTTP 请求，无需创建应用或获取 UID。给用户发消息可使用标准推送 API。">
   <meta name="keywords" content="WxPusher,消息推送API,发送消息,微信消息推送,微信通知,推送助手,HTTP推送,Webhook通知,多端触达,群发消息,极简推送,SPT,appToken,UID,Topic,订阅链接,订阅二维码,订阅暗号,服务器告警">
   <meta name="author" content="WxPusher">
   <meta name="robots" content="index, follow">
 
   <!-- Open Graph -->
   <meta property="og:title" content="WxPusher 接入教程 | 给自己发消息与业务系统推送 API">
-  <meta property="og:description" content="给自己发消息，获取 SPT 后一条 HTTP 请求即可，无需创建应用、appToken 或 UID。业务系统可用标准推送 API 管理订阅、群发和回调。">
+  <meta property="og:description" content="WxPusher 把脚本和应用的通知推送到手机和电脑。给自己发消息只需一个 SPT 和一条 HTTP 请求，无需创建应用或获取 UID。给用户发消息可使用标准推送 API。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://wxpusher.zjiecode.com/docs/">
   <meta property="og:site_name" content="WxPusher">
@@ -25,7 +25,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WxPusher 接入教程 | 给自己发消息与业务系统推送 API">
-  <meta name="twitter:description" content="给自己发消息，获取 SPT 后一条 HTTP 请求即可，无需创建应用、appToken 或 UID。业务系统可用标准推送 API 管理订阅、群发和回调。">
+  <meta name="twitter:description" content="WxPusher 把脚本和应用的通知推送到手机和电脑。给自己发消息只需一个 SPT 和一条 HTTP 请求，无需创建应用或获取 UID。给用户发消息可使用标准推送 API。">
   <meta name="twitter:image" content="https://wxpusher.zjiecode.com/imgs/logo512.png">
   <meta name="twitter:image:alt" content="WxPusher Logo">
 
@@ -45,6 +45,33 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    .markdown-section pre[data-lang="text"]:first-of-type code {
+      padding: .75rem .375rem;
+    }
+    .push-flow {
+      display: block;
+      max-width: 864px;
+      margin: 1rem 0 .5rem;
+    }
+    .push-flow img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .flow-toggle {
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      color: #842e9b;
+      font: inherit;
+      font-size: 14px;
+      padding: 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   </style>
 
   <script type="application/ld+json">
@@ -53,9 +80,9 @@
     "@type": "TechArticle",
     "name": "WxPusher 开发文档",
     "headline": "WxPusher 快速开始与消息推送 API",
-    "description": "给自己发消息，获取 SPT 后一条 HTTP 请求即可，无需创建应用、appToken 或 UID。业务系统可用标准推送 API 管理订阅、群发和回调。",
+    "description": "WxPusher 把脚本和应用的通知推送到手机和电脑。给自己发消息只需一个 SPT 和一条 HTTP 请求，无需创建应用或获取 UID。给用户发消息可使用标准推送 API。",
     "url": "https://wxpusher.zjiecode.com/docs/",
-    "image": "https://wxpusher.zjiecode.com/docs/imgs/structure.png",
+    "image": "https://wxpusher.zjiecode.com/docs/imgs/wxpusher-flow-still.webp",
     "inLanguage": "zh-CN",
     "dateModified": "2026-12-18",
     "isAccessibleForFree": true,
@@ -77,10 +104,18 @@
     <main style="max-width:900px;margin:0 auto;padding:40px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.75;color:#24292f;">
       <h1>WxPusher 快速开始与消息推送 API</h1>
       <p>由 WxPusher 维护 · 最后更新：2026-12-18</p>
-      <h2>给自己发第一条消息</h2>
+      <h2>用 SPT 给自己发消息</h2>
+      <p>WxPusher 能把脚本或应用发出的通知推送到手机和电脑。给自己发通知只需一个 SPT（个人推送令牌）。</p>
       <p>在手机「我的 → SPT」复制令牌，或<a href="spt.html#get">扫码获取 SPT</a>。无需注册开发者账号、创建应用、获取 appToken 或 UID。替换 SPT_xxx 后在浏览器中打开一次即可发送。请勿分享完整链接。</p>
       <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello</code></pre>
       <p>在同一账号的客户端消息列表确认收件。微信 ClawBot 需另行绑定和激活。<a href="spt.html">极简推送 SPT 指南与排障</a> · <a href="integrations.html">Python 和 AI 任务通知</a></p>
+      <h2>WxPusher 是什么？</h2>
+      <p>WxPusher 是实时消息推送平台，基础推送永久免费。服务器备份完成后，脚本调用一次 HTTP 接口，就能通知同一账号的手机和电脑。</p>
+      <picture class="push-flow">
+        <source media="(prefers-reduced-motion: reduce)" srcset="imgs/wxpusher-flow-still.webp">
+        <img src="imgs/wxpusher-flow.webp" width="864" height="356" data-no-zoom alt="服务器备份完成后，脚本调用一次 WxPusher 接口，同一账号的手机和电脑都收到通知">
+      </picture>
+      <p><a href="/tutorials/?v=intro-mobile&amp;step=overview">观看《认识 WxPusher》</a></p>
       <h2>给用户发消息</h2>
       <p>需要管理订阅、主题群发或回调时，使用<a href="api-reference.html">标准推送 API</a>，用 appToken 配合 UID 或 Topic 发送。消息链接支持<a href="#/url-scheme">自定义 URL Scheme</a>。</p>
       <h2>常用资源</h2>
@@ -104,6 +139,24 @@
             '<a href="https://beian.mps.gov.cn/#/query/webSearch?code=51019002009801" rel="noreferrer" target="_blank" style="color:#888;display:inline-flex;align-items:center;gap:4px;margin-right:18px;vertical-align:middle;"><img src="/imgs/wxpusher-gongan-beian.png" alt="公安备案" style="width:14px;height:16px;">川公网安备51019002009801号</a>' +
             '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#888;vertical-align:middle;">蜀ICP备14025423号-1</a>' +
             '</footer>';
+          hook.doneEach(function () {
+            const picture = document.querySelector('#main .push-flow');
+            if (!picture || picture.nextElementSibling?.classList.contains('flow-toggle')) return;
+            const source = picture.querySelector('source');
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'flow-toggle';
+            function updateLabel() {
+              toggle.textContent = matchMedia(source.media).matches ? '播放动图' : '查看静态图';
+            }
+            picture.querySelector('img').addEventListener('load', updateLabel);
+            toggle.addEventListener('click', function () {
+              source.media = matchMedia(source.media).matches ? 'not all' : 'all';
+              updateLabel();
+            });
+            updateLabel();
+            picture.after(toggle);
+          });
           hook.afterEach(function (html) {
             return html + footer;
           });
