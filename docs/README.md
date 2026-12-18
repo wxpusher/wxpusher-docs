@@ -13,7 +13,7 @@ https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello
 
 每次打开或刷新都会发送消息，**请勿分享完整链接**。
 
-<a href="#/?id=spt">查看 SPT 示例</a> · <a href="#/?id=standard">给用户推送</a> · [收不到消息怎么办？](https://wxpusher.zjiecode.com/docs/spt.html#check)
+<a href="#/?id=spt">查看 SPT 示例</a> · <a href="#/?id=standard">给用户推送</a>
 
 <a id="介绍"></a>
 <a id="什么是wxpusher"></a>
