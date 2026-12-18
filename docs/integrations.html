@@ -5,21 +5,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>WxPusher 集成教程 | 青龙面板、MoviePilot 与自动化通知</title>
+  <title>WxPusher 使用教程 | Python、服务器告警、AI 任务、NAS 与自动化通知</title>
   <meta name="description"
-    content="WxPusher 自动化消息推送集成：通过 HTTP API 或 Webhook 发送青龙面板定时任务、MoviePilot、服务器告警与 NAS 通知，实时触达到微信、手机和电脑。">
+    content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。提供青龙面板、MoviePilot 与 Webhook 教程，无需为个人推送创建应用。">
   <meta name="keywords" content="自动化消息推送,Webhook通知,青龙面板通知,MoviePilot通知,NAS通知,服务器告警,定时任务通知,微信消息推送,多端触达">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://wxpusher.zjiecode.com/docs/integrations.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="WxPusher 自动化消息推送集成">
-  <meta property="og:description" content="通过 API 或 Webhook 将青龙面板、MoviePilot、服务器与 NAS 通知触达到微信、手机和电脑。">
+  <meta property="og:title" content="WxPusher 使用教程 | Python、服务器告警、AI 任务、NAS 与自动化通知">
+  <meta property="og:description" content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。提供青龙面板、MoviePilot 与 Webhook 教程，无需为个人推送创建应用。">
   <meta property="og:url" content="https://wxpusher.zjiecode.com/docs/integrations.html">
   <meta property="og:image" content="https://wxpusher.zjiecode.com/imgs/logo512.png">
   <link rel="stylesheet" href="seo-page.css">
   <link rel="icon" href="/favicon.ico">
   <script
-    type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WxPusher 第三方系统与自动化消息推送集成","description":"青龙面板、MoviePilot、服务器、NAS 和自动化脚本的消息推送接入指南。","url":"https://wxpusher.zjiecode.com/docs/integrations.html","image":"https://wxpusher.zjiecode.com/docs/imgs/moviepilot-wxpusher-spt-setting.png","dateModified":"2026-09-26","inLanguage":"zh-CN","isAccessibleForFree":true,"author":{"@type":"Organization","name":"WxPusher"},"publisher":{"@type":"Organization","name":"WxPusher","url":"https://wxpusher.zjiecode.com/"}}</script>
+    type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WxPusher 脚本与自动化通知","description":"Python、AI 任务、青龙面板、MoviePilot 和服务器告警接入指南。","url":"https://wxpusher.zjiecode.com/docs/integrations.html","image":"https://wxpusher.zjiecode.com/docs/imgs/moviepilot-wxpusher-spt-setting.png","dateModified":"2026-12-18","inLanguage":"zh-CN","isAccessibleForFree":true,"author":{"@type":"Organization","name":"WxPusher"},"publisher":{"@type":"Organization","name":"WxPusher","url":"https://wxpusher.zjiecode.com/"}}</script>
 </head>
 
 <body>
@@ -31,10 +31,15 @@
   </header>
   <main class="page">
     <article>
-      <h1>WxPusher 第三方系统集成</h1>
-      <p class="article-meta">由 WxPusher 维护 · 最后更新：2026-09-26</p>
-      <p class="lede">把定时任务、下载入库、备份、监控和自动化事件推送到 WxPusher 的手机与电脑客户端。</p>
+      <h1>WxPusher 脚本与自动化通知</h1>
+      <p class="article-meta">由 WxPusher 维护 · 最后更新：2026-12-18</p>
+      <p class="lede">个人通知推荐<a href="spt.html">极简推送 SPT</a>。只需一条 HTTP 请求，无需创建应用、获取 appToken 或 UID。</p>
       <div class="cards">
+        <section class="card">
+          <h2>脚本与 AI 任务</h2>
+          <p>Python 任务跑完，或监控脚本发现异常时，给自己发一条提醒。</p>
+          <p><a href="#python">Python 示例</a> · <a href="#agent">AI Agent 完成提醒</a></p>
+        </section>
         <section class="card">
           <h2>万能发送接口</h2>
           <p>任意系统的 Webhook 都能接：生成一个地址填进去，JSON、表单、XML、纯文本自动识别。内置阿里云、腾讯云、Grafana、Uptime Kuma、GitHub、钉钉、Bark、Slack 等解析规则。</p>
@@ -74,9 +79,49 @@
           </tr>
         </tbody>
       </table>
-      <h2>其他自动化系统</h2>
-      <p>任何能发送 HTTP 请求的监控平台、CI/CD、NAS、Home Assistant、Shell、Python、Java 或 Go 程序，都可以使用 WxPusher。先用 SPT
-        验证通知链路，业务化或多人使用时再迁移到标准推送。</p>
+      <h2>已有推送脚本，换成 WxPusher 需要什么？</h2>
+      <p>如果你用过 Server酱的 SendKey 或 Bark 的设备密钥，可以把 SPT 理解成给自己发消息用的凭证。不同平台的令牌无法通用。支持自定义 HTTP 请求时，换用 <a href="spt.html">WxPusher 的地址和 SPT</a>，先试发一条 Hello。</p>
+      <p>如果软件只有 appToken 和 UID 两栏，说明它接入了标准推送，不能把 SPT 填进 appToken。先检查软件是否提供极简推送选项。只有 Webhook URL 输入框时，请核对它发出的请求格式，必要时用<a href="auto-adapter.html">万能发送接口</a>。</p>
+      <h2 id="python">Python 给手机发送脚本结果或服务器告警</h2>
+      <p>在手机「我的 → SPT」复制令牌，或<a href="spt.html#get">扫码获取</a>。通过本机或 CI 的密钥设置，将令牌注入环境变量 <code>WXPUSHER_SPT</code>。把下面的代码保存为 <code>notify.py</code>，使用 Python 3 标准库即可运行。</p>
+      <pre><code>import json
+import os
+import sys
+from urllib.request import Request, urlopen
+
+
+def notify(text):
+    payload = {"spt": os.environ["WXPUSHER_SPT"], "content": text}
+    request = Request(
+        "https://wxpusher.zjiecode.com/api/send/message/simple-push",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    with urlopen(request, timeout=10) as response:
+        result = json.load(response)
+    targets = result.get("data") or []
+    if (result.get("code") != 1000 or len(targets) != 1
+            or targets[0].get("code") != 1000):
+        raise RuntimeError("推送未受理，请检查 SPT 及接口返回码")
+
+
+if __name__ == "__main__":
+    notify(sys.argv[1] if len(sys.argv) > 1 else "Hello")</code></pre>
+      <p>运行 <code>python3 notify.py "备份完成"</code>。在同一账号的客户端消息列表确认收件。脚本会检查接口和单个目标的受理结果，响应可能包含 SPT，请勿将完整响应写入日志。</p>
+      <p>用于服务器告警时，在监控脚本里导入 <code>notify</code>。例如磁盘空间不足时发送一次，状态恢复后再发一次。定时巡检应记录上次状态，避免每轮重复提醒。</p>
+      <h2 id="agent">AI Agent 任务完成后通知我</h2>
+      <p>如果用命令行运行 AI 任务，可以在任务进程退出后调用上面的脚本。下面的 Shell 示例将任务退出码原样返回。把 <code>your-task</code> 换成实际命令。</p>
+      <pre><code>status=0
+env -u WXPUSHER_SPT your-task || status=$?
+if [ "$status" -eq 0 ]; then
+  message="AI 任务已完成"
+else
+  message="AI 任务失败，请检查本地日志"
+fi
+python3 notify.py "$message" || echo "通知发送失败" &gt;&amp;2
+exit "$status"</code></pre>
+      <p>仅向通知脚本提供令牌。若任务不需要访问密钥，请通过独立的通知步骤注入环境变量。无需把 SPT 粘贴进 AI 对话，也不要把任务原文、源码或终端日志作为通知正文。</p>
+      <p><a href="spt.html#check">排查收件问题</a> · <a href="/docs/#/?id=limit">查看调用限制</a></p>
     </article>
   </main>
   <footer>

@@ -12,7 +12,7 @@ WxPusher 的极简推送刚好解决这个场景：不需要创建应用、不�
 
 青龙面板从 [v2.21.0](https://github.com/whyour/qinglong/pull/3023) 开始支持 WxPusher 极简推送。请先确认当前版本为 `v2.21.0` 或更高版本。
 
-需要注意，`v2.21.0` 之前的青龙版本也支持 WxPusher，只是使用的是标准推送，需要配置 appToken、UID 等信息。暂时不方便升级的用户，可以参考 [WxPusher 官方文档：方式一（标准推送）](https://wxpusher.zjiecode.com/docs/#/?id=standard) 完成接入。
+需要注意，`v2.21.0` 之前的青龙版本也支持 WxPusher，只是使用的是标准推送，需要配置 appToken、UID 等信息。暂时不方便升级的用户，可以参考 [WxPusher 官方文档：标准推送](https://wxpusher.zjiecode.com/docs/#/?id=standard) 完成接入。
 
 进入青龙面板的通知设置，如果能看到：
 
@@ -129,7 +129,7 @@ Python 脚本调用 `notify.send(...)` 也会读取同一个环境变量：
 
 ### 1. 青龙通知方式里没有 WxPusher 极简推送怎么办？
 
-先确认青龙版本。WxPusher 极简推送从 [v2.21.0](https://github.com/whyour/qinglong/commit/23a1835ffe07a2ef86e3056f8aca230867cc41e6) 开始支持，如果你的镜像或代码版本较旧，通知方式下拉框里可能还没有这个选项。你可以升级到 `v2.21.0` 或更高版本，也可以继续使用旧版本已经支持的 [方式一（标准推送）](https://wxpusher.zjiecode.com/docs/#/?id=standard)。
+先确认青龙版本。WxPusher 极简推送从 [v2.21.0](https://github.com/whyour/qinglong/commit/23a1835ffe07a2ef86e3056f8aca230867cc41e6) 开始支持，如果你的镜像或代码版本较旧，通知方式下拉框里可能还没有这个选项。你可以升级到 `v2.21.0` 或更高版本，也可以继续使用旧版本已经支持的 [标准推送](https://wxpusher.zjiecode.com/docs/#/?id=standard)。
 
 ### 2. SPT 可以给几个人用？
 
@@ -156,7 +156,7 @@ Python 脚本调用 `notify.send(...)` 也会读取同一个环境变量：
 ## 参考资料
 
 - [青龙 v2.21.0：支持 WxPusher 极简推送](https://github.com/whyour/qinglong/commit/23a1835ffe07a2ef86e3056f8aca230867cc41e6)
-- [WxPusher 官方文档：方式一（标准推送）](https://wxpusher.zjiecode.com/docs/#/?id=standard)
+- [WxPusher 官方文档：标准推送](https://wxpusher.zjiecode.com/docs/#/?id=standard)
 - [WxPusher 官方文档：极简推送](https://wxpusher.zjiecode.com/docs/#/?id=spt)
 - [WxPusher 全平台客户端下载](https://wxpusher.zjiecode.com/download/)
 - [青龙官方文档](https://qinglong.online/guide/introduction)

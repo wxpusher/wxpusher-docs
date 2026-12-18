@@ -3,7 +3,9 @@ info:
   title: WxPusher Core Push API
   version: 1.0.0
   description: |
-    WxPusher 核心消息推送接口的机器可读定义，覆盖标准推送、极简推送、旧状态查询停用提示、消息内容删除和参数二维码。
+    给自己发消息推荐极简推送 SPT。复制令牌后用一次 HTTP 请求即可，无需创建应用、appToken 或 UID。
+    教程 https://wxpusher.zjiecode.com/docs/spt.html
+    需要用户订阅、Topic 群发或回调时使用标准推送 API。
     精确限制、业务规则和新增接口请以 https://wxpusher.zjiecode.com/docs/ 为准。
   contact:
     name: WxPusher
@@ -15,10 +17,10 @@ servers:
   - url: https://wxpusher.zjiecode.com
     description: Production
 tags:
-  - name: Standard Push
-    description: 使用 appToken 向 UID 用户或 Topic 订阅者发送消息。
   - name: Simple Push
     description: 使用 SPT 向自己或少量接收者发送消息。
+  - name: Standard Push
+    description: 使用 appToken 向 UID 用户或 Topic 订阅者发送消息。
   - name: Message Management
     description: 删除消息落地页内容；旧发送状态查询地址仅返回停用提示。
   - name: QR Code
@@ -106,13 +108,15 @@ paths:
   /api/send/message/simple-push:
     post:
       operationId: sendSimplePush
-      summary: 极简推送发送消息
+      summary: 给自己或少量接收者发消息（SPT）
+      description: 个人脚本、服务器告警和任务提醒推荐 POST。提供 spt 或 sptList，合并去重后最多 10 个。请核对目标数量和逐项 code，受理不代表已送达。
       tags: [Simple Push]
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: '#/components/schemas/SimplePushRequest'}
+            example: {spt: SPT_xxx, content: Hello}
       responses:
         '200':
           description: 业务结果
@@ -123,14 +127,16 @@ paths:
     get:
       operationId: sendSimplePushByPath
       summary: 通过路径快速发送极简推送
-      description: SPT 和正文必须进行 URL 编码。需要摘要、原文链接或多接收者时使用 POST 接口。
+      description: 每次打开都会发送消息。SPT 和正文需分别进行 URL 编码，正文按 HTML 处理。链接可能进入历史或日志，勿分享真实链接。脚本及包含斜杠的正文建议使用 POST。
       tags: [Simple Push]
       parameters:
         - name: simplePushToken
+          example: SPT_xxx
           in: path
           required: true
           schema: {type: string, pattern: '^SPT_'}
         - name: content
+          example: Hello
           in: path
           required: true
           description: 最多 40000 个字符；原文及服务端转换后的 HTML 均不能超过 65535 个 UTF-8 字节。
@@ -287,6 +293,8 @@ components:
           anyOf:
             - required: [spt]
             - required: [sptList]
+              properties:
+                sptList: {minItems: 1}
     CreateQrCodeRequest:
       type: object
       required: [appToken, extra]
@@ -315,6 +323,9 @@ components:
       description: 每个目标的任务创建结果；code 为 1000 仅表示任务已受理，不代表消息已送达。
       type: object
       properties:
+        spt:
+          type: [string, 'null']
+          description: 极简推送返回的收件凭证，请勿记录或公开。
         uid: {type: [string, 'null']}
         topicId: {type: [integer, 'null'], format: int64}
         messageContentId: {type: integer, format: int64}
