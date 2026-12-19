@@ -7,19 +7,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>WxPusher 使用教程 | Python、服务器告警、AI 任务、NAS 与自动化通知</title>
   <meta name="description"
-    content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。提供青龙面板、MoviePilot 与 Webhook 教程，无需为个人推送创建应用。">
-  <meta name="keywords" content="自动化消息推送,Webhook通知,青龙面板通知,MoviePilot通知,NAS通知,服务器告警,定时任务通知,微信消息推送,多端触达">
+    content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。查看青龙面板、MoviePilot、Komari、自托管 n8n 和 Webhook 的配置方法。">
+  <meta name="keywords" content="自动化消息推送,Webhook通知,青龙面板通知,MoviePilot通知,Komari离线通知,n8n通知,NAS通知,服务器告警,定时任务通知,微信消息推送,多端触达">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://wxpusher.zjiecode.com/docs/integrations.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="WxPusher 使用教程 | Python、服务器告警、AI 任务、NAS 与自动化通知">
-  <meta property="og:description" content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。提供青龙面板、MoviePilot 与 Webhook 教程，无需为个人推送创建应用。">
+  <meta property="og:description" content="用 SPT 给自己发送 Python 脚本结果、服务器告警和 AI Agent 完成提醒。查看青龙面板、MoviePilot、Komari、自托管 n8n 和 Webhook 的配置方法。">
   <meta property="og:url" content="https://wxpusher.zjiecode.com/docs/integrations.html">
   <meta property="og:image" content="https://wxpusher.zjiecode.com/imgs/logo512.png">
   <link rel="stylesheet" href="seo-page.css">
   <link rel="icon" href="/favicon.ico">
   <script
-    type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WxPusher 脚本与自动化通知","description":"Python、AI 任务、青龙面板、MoviePilot 和服务器告警接入指南。","url":"https://wxpusher.zjiecode.com/docs/integrations.html","image":"https://wxpusher.zjiecode.com/docs/imgs/moviepilot-wxpusher-spt-setting.png","dateModified":"2026-12-18","inLanguage":"zh-CN","isAccessibleForFree":true,"author":{"@type":"Organization","name":"WxPusher"},"publisher":{"@type":"Organization","name":"WxPusher","url":"https://wxpusher.zjiecode.com/"}}</script>
+    type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"WxPusher 脚本与自动化通知","description":"Python、AI 任务、青龙面板、MoviePilot、Komari 和自托管 n8n 通知接入指南。","url":"https://wxpusher.zjiecode.com/docs/integrations.html","image":"https://wxpusher.zjiecode.com/docs/imgs/moviepilot-wxpusher-spt-setting.png","dateModified":"2026-12-20","inLanguage":"zh-CN","isAccessibleForFree":true,"author":{"@type":"Organization","name":"WxPusher"},"publisher":{"@type":"Organization","name":"WxPusher","url":"https://wxpusher.zjiecode.com/"}}</script>
 </head>
 
 <body>
@@ -32,7 +32,7 @@
   <main class="page">
     <article>
       <h1>WxPusher 脚本与自动化通知</h1>
-      <p class="article-meta">由 WxPusher 维护 · 最后更新：2026-12-18</p>
+      <p class="article-meta">由 WxPusher 维护 · 最后更新：2026-12-20</p>
       <p class="lede">个人通知推荐<a href="spt.html">极简推送 SPT</a>。只需一条 HTTP 请求，无需创建应用、获取 appToken 或 UID。</p>
       <div class="cards">
         <section class="card">
@@ -54,6 +54,16 @@
           <h2>MoviePilot</h2>
           <p>通过「WxPusher消息通知」插件接收下载、入库、订阅与系统告警，支持 SPT 和标准推送。</p>
           <p><a href="moviepilot-wxpusher-spt.html">查看 MoviePilot 完整配置教程</a></p>
+        </section>
+        <section class="card" id="komari">
+          <h2>Komari 离线告警</h2>
+          <p>Komari 1.6.0 及以上版本可手动上传并启用插件。切换通知渠道前先记下原配置，选择 WxPusher，填入 SPT 并发送测试消息。</p>
+          <p><a href="https://github.com/cicdworker/komari-wxpusher/releases/tag/v1.0.0">下载插件 ZIP</a> · <a href="https://github.com/cicdworker/komari-wxpusher#readme">配置与排障</a></p>
+        </section>
+        <section class="card" id="n8n">
+          <h2>自托管 n8n 工作流</h2>
+          <p>手动安装社区节点后，在 WxPusher API 凭证中保存 SPT。用手动触发器执行一次，再到客户端核对收件。此安装方式不适用于 n8n Cloud。</p>
+          <p><a href="https://github.com/cicdworker/n8n-nodes-wxpusher/releases/tag/v0.1.0">下载节点包</a> · <a href="https://github.com/cicdworker/n8n-nodes-wxpusher/blob/v0.1.0/docs/quick-start.zh-CN.md">安装与示例流程</a></p>
         </section>
       </div>
       <h2>如何选择推送模式</h2>

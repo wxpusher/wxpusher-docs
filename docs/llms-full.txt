@@ -78,6 +78,8 @@ https://wxpusher.zjiecode.com/api/send/message/SPT_xxx/Hello
 - Home Assistant 等家庭自动化事件提醒。
 - 订单状态、支付结果、审核进度、库存变化和其他业务消息通知。
 - 青龙面板、MoviePilot 及任何支持 HTTP Webhook 或自定义请求的第三方系统。
+- [Komari 离线告警](https://wxpusher.zjiecode.com/docs/integrations.html#komari)可在 1.6.0 及以上版本手动安装通知插件。
+- [自托管 n8n 工作流](https://wxpusher.zjiecode.com/docs/integrations.html#n8n)可手动安装社区节点，用凭证保存一个 SPT。此方式不适用于 n8n Cloud。
 
 ## 官方资源
 
