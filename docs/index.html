@@ -84,7 +84,7 @@
     "url": "https://wxpusher.zjiecode.com/docs/",
     "image": "https://wxpusher.zjiecode.com/docs/imgs/wxpusher-flow-still.webp",
     "inLanguage": "zh-CN",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-20",
     "isAccessibleForFree": true,
     "author": {
       "@type": "Organization",
@@ -103,7 +103,7 @@
   <div id="app">
     <main style="max-width:900px;margin:0 auto;padding:40px 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.75;color:#24292f;">
       <h1>WxPusher 快速开始与消息推送 API</h1>
-      <p>由 WxPusher 维护 · 最后更新：2026-12-18</p>
+      <p>由 WxPusher 维护 · 最后更新：2026-12-20</p>
       <h2>用 SPT 给自己发消息</h2>
       <p>WxPusher 能把脚本或应用发出的通知推送到手机和电脑。给自己发通知只需一个 SPT（个人推送令牌）。</p>
       <p>在手机「我的 → SPT」复制令牌，或<a href="spt.html#get">扫码获取 SPT</a>。无需注册开发者账号、创建应用、获取 appToken 或 UID。替换 SPT_xxx 后在浏览器中打开一次即可发送。请勿分享完整链接。</p>
@@ -119,7 +119,7 @@
       <h2>给用户发消息</h2>
       <p>需要管理订阅、主题群发或回调时，使用<a href="api-reference.html">标准推送 API</a>，用 appToken 配合 UID 或 Topic 发送。消息链接支持<a href="#/url-scheme">自定义 URL Scheme</a>。</p>
       <h2>常用资源</h2>
-      <p><a href="subscribe-methods.html">用户订阅方式（订阅链接、二维码、订阅暗号）</a> · <a href="openapi.yaml">OpenAPI 规范</a> · <a href="integrations.html">青龙面板与 MoviePilot 集成</a> · <a href="https://wxpusher.zjiecode.com/admin/">创建标准推送应用</a> · <a href="https://wxpusher.zjiecode.com/download/">下载全平台客户端</a> · <a href="https://github.com/wxpusher">查看开源客户端</a></p>
+      <p><a href="subscribe-methods.html">用户订阅方式（订阅链接、二维码、订阅暗号）</a> · <a href="openapi.yaml">OpenAPI 规范</a> · <a href="integrations.html">青龙、MoviePilot、Komari 与 n8n 集成</a> · <a href="https://wxpusher.zjiecode.com/admin/">创建标准推送应用</a> · <a href="https://wxpusher.zjiecode.com/download/">下载全平台客户端</a> · <a href="https://github.com/wxpusher">查看开源客户端</a></p>
       <h2>标准推送快速示例</h2>
       <pre><code>curl -X POST https://wxpusher.zjiecode.com/api/send/message \
   -H 'Content-Type: application/json' \

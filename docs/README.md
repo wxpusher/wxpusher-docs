@@ -637,6 +637,18 @@ MoviePilot（NAS 媒体库自动化管理工具）可以通过 WxPusher 插件�
 
 如果需要给多人群发，也可以在插件里切换为<a href="#/?id=standard">标准推送</a>，使用应用、UID、主题等更完整的能力。
 
+## Komari 离线告警
+
+Komari 1.6.0 及以上版本可以手动安装 WxPusher 通知插件。先[获取个人 SPT](https://wxpusher.zjiecode.com/docs/spt.html#get)，在[插件发布页](https://github.com/cicdworker/komari-wxpusher/releases/tag/v1.0.0)选择附件 `komari-wxpusher.zip`。
+
+在「插件管理」上传并启用插件。记下原渠道配置，再到「通知渠道」选择 WxPusher，填入 SPT，保存并发送测试消息。配置页可能明文显示令牌，请勿分享截图。若测试成功但没有收到离线告警，检查节点的通知开关和宽限期。详见[安装与排障](https://github.com/cicdworker/komari-wxpusher#readme)。
+
+## 自托管 n8n 工作流
+
+参考[中文安装指南](https://github.com/cicdworker/n8n-nodes-wxpusher/blob/v0.1.0/docs/quick-start.zh-CN.md)手动安装 [WxPusher 社区节点](https://github.com/cicdworker/n8n-nodes-wxpusher/releases/tag/v0.1.0)。此方式适用于可安装社区节点的自托管实例，不适用于 n8n Cloud。
+
+导入[手动触发示例](https://github.com/cicdworker/n8n-nodes-wxpusher/blob/v0.1.0/examples/first-notification.json)，把个人 SPT 存到节点的 **WxPusher API** 凭证中，请勿写入工作流正文。保存凭证只检查格式。执行一次工作流，在收件端核对消息内容和时间后，再接入实际任务。
+
 # 回调说明 :id=callback
 
 > 请注意：只有标准推送才支持回调
@@ -939,4 +951,4 @@ WxPusher是免费的推送服务，为了能更好的服务大家，这里说明
 - 单个 UID 通过 **App 等客户端渠道**接收消息时，系统会按自然日累计用量：**单日约超过 3000 条后不在通知栏提醒**（消息列表仍可显示），**约超过 20000 条后可能不再写入消息列表并停止推送展示**，次日自动恢复；具体阈值以线上策略为准，请合理安排发送频率；
 - 发送消息接口默认限流约为 **每 10 秒最多 20 次调用（约合 2 QPS）**，超过会被拦截；部分应用可申请更高配额。若发送量大，建议使用主题群发，或在单次请求中附带多个 `uid`。
 
-> 本文档由 WxPusher 官方维护，最后更新于 2026-12-18。接口字段、限制和线上行为以本文档为准。
+> 本文档由 WxPusher 官方维护，最后更新于 2026-12-20。接口字段、限制和线上行为以本文档为准。
