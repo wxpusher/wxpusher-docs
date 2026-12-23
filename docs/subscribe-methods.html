@@ -18,6 +18,7 @@
     {"@type":"Question","name":"WxPusher 订阅链接的 extra 会被用户伪造吗？","acceptedAnswer":{"@type":"Answer","text":"链接上直接拼的 extra 用户能改。用于账号绑定、邀请奖励时，把 extra 写成 用户标识.过期时间.签名，签名用服务端密钥做 HMAC-SHA256，收到关注回调后重新计算比对、没过期才绑定；也可以调用创建参数二维码接口，用返回的 link，extra 存在服务端，用户改不了。"}},
     {"@type":"Question","name":"升级前的订阅链接和二维码还能用吗？","acceptedAnswer":{"@type":"Answer","text":"能。老订阅链接在 App 外打开会自动跳转到新的订阅链接；已经分发的微信二维码和接口创建的参数二维码在有效期内继续可用；回调只新增 extraFrom 字段和 source 新取值。"}}
   ]}</script>
+  <script defer src="/js/landing-analytics.js"></script>
 </head><body>
 <header><nav class="nav" aria-label="主导航"><a class="brand" href="/">WxPusher</a><div class="nav-links"><a href="/docs/">完整文档</a><a href="api-reference.html">标准推送 API</a><a href="spt.html">SPT 指南</a><a href="integrations.html">集成教程</a></div></nav></header>
 <main class="page"><article>
