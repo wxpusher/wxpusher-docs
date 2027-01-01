@@ -403,7 +403,7 @@ WxPusher 用户的标识。在标准推送中，使用 UID 指定已订阅应用
         {
             "uid": "UID_xxx",//用户uid
             "topicId": null, //主题ID
-            "messageContentId": 2123,//消息内容id，调用一次接口，生成一个，你可以通过此id调用删除消息接口，删除消息。本次发送的所有用户共享此消息内容。
+            "messageContentId": 2123,//本次受理的所有目标共享一个消息内容 ID，可用于删除消息。
             "code": 1000, //1000表示发送任务创建成功，不代表消息已送达
             "status": "创建发送任务成功"
         }
@@ -412,6 +412,30 @@ WxPusher 用户的标识。在标准推送中，使用 UID 指定已订阅应用
 }
 
 ```
+**如何判断标准发送接口的结果**
+
+GET 与 POST 都需要检查业务码。发送给 UID 时，用户需要有效订阅当前应用。发送给主题时，主题须属于当前应用，且至少有一条已开启、未移除、未拉黑的订阅。人数展示可能有延迟，接口会按发送时的订阅状态判断。
+
+| 结果 | 顶层 `code` | 建议处理 |
+|---|---|---|
+| 全部受理 | 1000 | 每个目标的 `code` 都为 1000，无需重发 |
+| 部分受理 | 1000 | 逐项查看 `data`，只处理失败目标，整批重发会导致重复推送 |
+| 全部目标被拒绝 | 1001 | 不创建发送任务，不生成消息详情链接。请根据 `msg` 和各项 `status` 修复原因后再发 |
+
+只有受理的目标才有可用的 `messageContentId` 和 `url`。当主题没有有效订阅时，先核对主题 ID、订阅列表及订阅开关，避免循环重试。关键词、付费条件等也可能导致目标被过滤。设备状态、实际投递时的订阅状态及通道策略仍会影响收件结果。
+
+以下示例适用于通过 HTTP 或 SDK 获取的标准发送响应。参数或鉴权错误可能没有 `data`。
+
+```python
+def check_send_result(result):
+    items = result.get("data") or []
+    if result.get("code") != 1000 or not items:
+        print(result.get("msg") or "请检查发送参数和接收对象")
+    for item in items:
+        if item.get("code") != 1000:
+            print(item.get("uid") or item.get("topicId"), item.get("status"))
+```
+
 <a class="video-guide" href="/tutorials/?v=python&amp;step=results" target="_blank" rel="noopener noreferrer">如何判断每个目标是否受理？</a>
 
 - GET接口
@@ -454,7 +478,7 @@ WxPusher 用户的标识。在标准推送中，使用 UID 指定已订阅应用
 请求地址：https://wxpusher.zjiecode.com/api/send/message?messageContentId=${messageContentId}&appToken=${appToken}
 
 参数说明：
-- messageContentId 发送接口返回的消息内容id，调用一次接口生成一个，如果是发送给多个用户，多个用户共享一个messageContentId，通过messageContentId可以删除内容，删除后本次发送的所有用户都无法再查看本条消息
+- messageContentId 发送接口返回的消息内容 ID。同一次请求中受理的目标共享一个 ID。删除后，这些用户都无法再查看消息正文。
 - appToken 应用鉴权的AppToken，和发送消息用的appToken是一样的 
 
 
